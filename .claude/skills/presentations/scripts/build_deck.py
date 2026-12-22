@@ -115,7 +115,7 @@ class Deck:
         part = next(r.target_part for r in master.part.rels.values() if r.reltype.endswith("/theme"))
         root = etree.fromstring(part.blob)
         for font in root.iter(qn("a:latin")):
-            font.set("typeface", T["font"])
+            font.set("typeface", house.TOKENS["font"])
         for tag, name in (("dk1", "ink"), ("dk2", "grey"), ("accent1", "accent"), ("accent2", "ink"), ("accent3", "grey"),
                           ("accent4", "rule")):
             slot = next(root.iter(qn(f"a:{tag}")))

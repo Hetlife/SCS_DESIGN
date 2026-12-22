@@ -14,8 +14,18 @@ TOKENS = json.loads((SKILL / "tokens.json").read_text(encoding="utf-8"))
 
 # Indian digit grouping in Excel: 12,34,567.50
 XLSX_MONEY = r"[>=10000000]##\,##\,##\,##0.00;[>=100000]##\,##\,##0.00;#,##0.00"
-XLSX_FONT = "Calibri"  # Inter is not on most computers
+XLSX_FONT = TOKENS["font"]
 TITLE_SIZE = 20
+
+
+def workbook():
+    """A new Excel file with every cell in the company font."""
+    from openpyxl import Workbook
+    from openpyxl.styles import Font
+    book = Workbook()
+    book._named_styles["Normal"].font = Font(name=XLSX_FONT, size=11, family=2)
+    book._fonts[0] = book._named_styles["Normal"].font
+    return book
 
 
 def xlsx_color(name):
@@ -65,9 +75,11 @@ def pretty(iso):
 def register_fonts():
     from reportlab.pdfbase import pdfmetrics
     from reportlab.pdfbase.ttfonts import TTFont
-    for name, file in (("House", "Inter-Regular.ttf"), ("House-Bold", "Inter-Bold.ttf")):
-        pdfmetrics.registerFont(TTFont(name, str(SKILL / "assets" / file)))
-    pdfmetrics.registerFontFamily("House", normal="House", bold="House-Bold", italic="House", boldItalic="House-Bold")
+    for family, files in (("House", "pdf_font_files"), ("HouseSymbol", "pdf_symbol_files")):
+        bold = f"{family}-Bold"
+        for name, file in zip((family, bold), TOKENS[files]):
+            pdfmetrics.registerFont(TTFont(name, str(SKILL / "assets" / file)))
+        pdfmetrics.registerFontFamily(family, normal=family, bold=bold, italic=family, boldItalic=bold)
 
 
 class Page:
@@ -82,7 +94,7 @@ class Page:
         from reportlab.pdfbase import pdfmetrics
 
         register_fonts()
-        self.glyphs = pdfmetrics.getFont("House").face.charToGlyph
+        self.glyphs, self.symbols = (pdfmetrics.getFont(f).face.charToGlyph for f in ("House", "HouseSymbol"))
         self.profile, self.base, self.mm = profile, Path(base), mm
         self.size = A4
         self.margin = TOKENS["margin_mm"] * mm
@@ -100,14 +112,25 @@ class Page:
 
     # Small pieces -----------------------------------------------------------
     def text(self, value, style=None):
-        """Plain text to a paragraph. **double stars** make bold; line breaks are kept."""
+        """Plain text to a paragraph. **double stars** make bold; line breaks are kept.
+
+        Characters the main font lacks, such as ₹, come from the symbol font.
+        """
         from reportlab.platypus import Paragraph
         value = str(value)
-        missing = sorted({c for c in value if ord(c) > 126 and ord(c) not in self.glyphs and not c.isspace()})
+        borrowed = {c for c in value if ord(c) > 126 and ord(c) not in self.glyphs and not c.isspace()}
+        missing = sorted(c for c in borrowed if ord(c) not in self.symbols)
         if missing:
             raise ValueError(f"the document font cannot print these characters: {' '.join(missing)}. "
                              "Write the text in English letters")
         value = re.sub(r"\*\*(.+?)\*\*", r"<b>\1</b>", escape(value)).replace("\n", "<br/>")
+        if borrowed:
+            style = style or self.normal
+            parts = re.split(r"(<b>.*?</b>)", value)
+            for n, part in enumerate(parts):
+                font = "HouseSymbol-Bold" if n % 2 or style.fontName == "House-Bold" else "HouseSymbol"
+                parts[n] = re.sub(f"[{re.escape(''.join(borrowed))}]+", rf'<font name="{font}">\g<0></font>', part)
+            value = "".join(parts)
         return Paragraph(value, style or self.normal)
 
     def picture(self, key, width, height, align="LEFT"):

@@ -15,7 +15,7 @@ presentations. The scripts apply it to bills, documents, slides and Excel files.
 | Page | White, with generous empty space. No coloured panels, gradients, shadows or page borders |
 | Colour | Black type, one brick-red accent, grey for small print. No other colours outside the logo, drawings and photos |
 | Accent | Only for numbered squares, the right-hand rule, the total line, marks on a photo and warnings |
-| Font | Inter, Regular and Bold only. No italics or underlines |
+| Font | Helvetica, Regular and Bold only. No italics or underlines |
 | Headings | Bold capitals, on the left |
 | Tables | Black rule under the headings, thin grey rule between rows, no filled cells or vertical lines. Numbers on the right |
 | Logo | Original colours, never stretched or redrawn, with clear space around it |
@@ -73,5 +73,7 @@ scope, decisions and next steps. Leave out what does not apply.
 - Change colours, sizes and margins in `tokens.json`. Change the rules in this file.
 - Raise `version` and `updated` in `tokens.json`: 1.1 for a small change, 2.0 for a new look.
 - Run the tests, then rebuild the standard as a PDF for the team with `scripts/build_standard.py`.
+- Helvetica is a licensed font, so its files never go in this repo. PDFs carry a free copy of its design, TeX Gyre Heros,
+  and take ₹ from Inter. Slides and Excel files ask for Helvetica; Windows shows Arial instead.
 - New documents follow at once. Documents already sent stay as they are.
 - A second brand gets its own copy of this skill.

@@ -20,8 +20,8 @@ description: Make client presentations and other slide decks as editable PowerPo
 5. Look at every slide as an image before giving it to anyone. Check crops, captions and names.
 6. Give the person the file and say what is still missing. They approve before it is shown.
 
-The file opens in PowerPoint and Google Slides, and everything can be edited. Google Slides has the Inter font. On a
-computer without it, PowerPoint shows a similar font.
+The file opens in PowerPoint and Google Slides, and everything can be edited. The font is Helvetica. Macs have
+it; Windows shows Arial instead, which has the same letter widths, so the layout stays the same.
 
 - Look at each picture before writing its caption. Describe only what is there.
 - Mark pictures that are not our own work with the label "Reference". Never present a render as a finished site.

@@ -224,6 +224,14 @@ class Documents(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "cannot print"):
             house.Page(self.profile, ROOT).text("નમસ્તે")
 
+    def test_company_font_and_rupee_sign_in_pdf_and_excel(self):
+        page = house.Page(self.profile, ROOT)
+        fonts = {c: f.fontName for f in page.text("**Total** ₹ 5").frags for c in f.text}
+        self.assertEqual((fonts["T"], fonts["₹"], fonts["5"]), ("House-Bold", "HouseSymbol", "House"))
+        self.assertEqual({c: f.fontName for f in page.text("**₹5**").frags for c in f.text},
+                         {"₹": "HouseSymbol-Bold", "5": "House-Bold"})
+        self.assertEqual(house.workbook().active["A1"].font.name, house.TOKENS["font"])
+
 
 class Slides(unittest.TestCase):
     def setUp(self):

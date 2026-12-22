@@ -10,11 +10,10 @@ import sys
 from datetime import date
 from pathlib import Path
 
-from openpyxl import Workbook
 from openpyxl.styles import Alignment, Border, Font, PatternFill, Side
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "design-language" / "scripts"))
-from house import XLSX_FONT, XLSX_MONEY, xlsx_color  # noqa: E402
+from house import XLSX_FONT, XLSX_MONEY, workbook, xlsx_color  # noqa: E402
 
 BOLD = Font(name=XLSX_FONT, bold=True)
 BOLD_ACCENT = Font(name=XLSX_FONT, bold=True, color=xlsx_color("accent"))
@@ -78,7 +77,7 @@ def validate(spec):
 
 def build(spec):
     validate(spec)
-    book = Workbook()
+    book = workbook()
     summary, boq = book.active, book.create_sheet("BOQ")
     summary.title = "Summary"
     meas, ra = book.create_sheet("Measurements"), book.create_sheet("RA Bill")

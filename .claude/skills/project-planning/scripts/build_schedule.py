@@ -11,12 +11,11 @@ import sys
 from datetime import date, timedelta
 from pathlib import Path
 
-from openpyxl import Workbook
 from openpyxl.styles import Alignment, Border, Font, PatternFill, Side
 from openpyxl.utils import get_column_letter
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "design-language" / "scripts"))
-from house import XLSX_FONT, xlsx_color  # noqa: E402
+from house import XLSX_FONT, workbook, xlsx_color  # noqa: E402
 
 DAYS = ["mon", "tue", "wed", "thu", "fri", "sat", "sun"]
 HEAD_LINE = Border(bottom=Side(style="medium", color=xlsx_color("ink")))
@@ -106,7 +105,7 @@ def main():
     except KeyError as err:
         fail(f"missing field {err}")
 
-    book = Workbook()
+    book = workbook()
     ws = book.active
     ws.title = "Schedule"
     ws["A1"], ws["A1"].font = spec["project"], Font(name=XLSX_FONT, bold=True, size=14)

@@ -18,12 +18,11 @@ from datetime import date
 from decimal import Decimal, InvalidOperation
 from pathlib import Path
 
-from openpyxl import Workbook
 from openpyxl.styles import Border, Font, Side
 from openpyxl.utils import get_column_letter
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "design-language" / "scripts"))
-from house import XLSX_FONT, XLSX_MONEY, xlsx_color  # noqa: E402
+from house import XLSX_FONT, XLSX_MONEY, workbook, xlsx_color  # noqa: E402
 
 TAXES = ("igst", "cgst", "sgst")
 CONFIG = json.loads((Path(__file__).resolve().parent.parent / "config.json").read_text(encoding="utf-8"))
@@ -195,7 +194,7 @@ def main(argv=None):
         else:
             b2cs.append(r)  # small B2C credit notes are netted in table 7
 
-    book = Workbook()
+    book = workbook()
     book.remove(book.active)
     tax_head = ["Taxable", "IGST", "CGST", "SGST"]
 
