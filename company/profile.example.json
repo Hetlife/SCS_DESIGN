@@ -1,0 +1,19 @@
+{
+  "legal_name": "YOUR COMPANY LEGAL NAME",
+  "trade_name": "SCS Design",
+  "address": "Office address, City, State - PIN",
+  "gstin": "FILL-ME",
+  "pan": "FILL-ME",
+  "state_code": "24",
+  "email": "accounts@example.com",
+  "phone": "+91 00000 00000",
+  "bank": {
+    "account_name": "FILL-ME",
+    "bank_name": "FILL-ME",
+    "account_number": "FILL-ME",
+    "ifsc": "FILL-ME"
+  },
+  "logo_path": "",
+  "stamp_path": "",
+  "e_invoice_required": false
+}

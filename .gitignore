@@ -1,0 +1,10 @@
+# Private business data stays out of git
+/company/*
+!/company/profile.example.json
+/registers/
+/projects/
+/output/
+
+__pycache__/
+.pytest_cache/
+.venv/

@@ -1,0 +1,18 @@
+{
+  "project": "Sample apartment interior",
+  "start": "2027-01-04",
+  "weekly_off": ["sun"],
+  "holidays": ["2027-01-14", "2027-01-26"],
+  "tasks": [
+    {"id": "1", "name": "Site marking and demolition", "who": "Civil contractor", "days": 5},
+    {"id": "2", "name": "Partition and masonry work", "who": "Civil contractor", "days": 8, "after": ["1"]},
+    {"id": "3", "name": "Electrical and AC first fix", "who": "Electrician", "days": 7, "after": ["2"]},
+    {"id": "4", "name": "Plumbing first fix and pressure test", "who": "Plumber", "days": 5, "after": ["2"]},
+    {"id": "5", "name": "Bathroom waterproofing and ponding test", "who": "Waterproofing agency", "days": 6, "after": ["4"]},
+    {"id": "6", "name": "Flooring and wall tiles", "who": "Tile contractor", "days": 12, "after": ["3", "5"], "order_lead_days": 21},
+    {"id": "7", "name": "False ceiling", "who": "Ceiling contractor", "days": 8, "after": ["3"]},
+    {"id": "8", "name": "Carpentry and modular furniture", "who": "Carpenter", "days": 20, "after": ["6"], "order_lead_days": 35},
+    {"id": "9", "name": "Painting", "who": "Painter", "days": 12, "after": ["7", "8"]},
+    {"id": "10", "name": "Fittings, snag list and cleaning", "who": "Site engineer", "days": 6, "after": ["9"], "order_lead_days": 30}
+  ]
+}

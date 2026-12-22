@@ -1,0 +1,3 @@
+supplier,supplier_gstin,number,date,taxable,igst,cgst,sgst,in_gstr2b,itc_eligible,reverse_charge
+Sample Print Shop,,PS-101,2026-12-04,10000,0,900,900,yes,yes,no
+Sample Software Vendor,,SV-88,2026-12-08,20000,3600,0,0,no,yes,no
