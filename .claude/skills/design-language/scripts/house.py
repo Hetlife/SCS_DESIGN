@@ -15,6 +15,7 @@ TOKENS = json.loads((SKILL / "tokens.json").read_text(encoding="utf-8"))
 # Indian digit grouping in Excel: 12,34,567.50
 XLSX_MONEY = r"[>=10000000]##\,##\,##\,##0.00;[>=100000]##\,##\,##0.00;#,##0.00"
 XLSX_FONT = "Calibri"  # Inter is not on most computers
+TITLE_SIZE = 20
 
 
 def xlsx_color(name):
@@ -56,6 +57,19 @@ def rupees_in_words(value):
     return f"Rupees {words(int(value))}" + (f" and {words(paise)} Paise" if paise else "") + " Only"
 
 
+def pretty(iso):
+    """2027-01-05 -> 05-01-2027"""
+    return "-".join(reversed(iso.split("-")))
+
+
+def register_fonts():
+    from reportlab.pdfbase import pdfmetrics
+    from reportlab.pdfbase.ttfonts import TTFont
+    for name, file in (("House", "Inter-Regular.ttf"), ("House-Bold", "Inter-Bold.ttf")):
+        pdfmetrics.registerFont(TTFont(name, str(SKILL / "assets" / file)))
+    pdfmetrics.registerFontFamily("House", normal="House", bold="House-Bold", italic="House", boldItalic="House-Bold")
+
+
 class Page:
     """One A4 document. Add blocks in order, then save."""
 
@@ -66,11 +80,8 @@ class Page:
         from reportlab.lib.styles import ParagraphStyle
         from reportlab.lib.units import mm
         from reportlab.pdfbase import pdfmetrics
-        from reportlab.pdfbase.ttfonts import TTFont
 
-        for name, file in (("House", "Inter-Regular.ttf"), ("House-Bold", "Inter-Bold.ttf")):
-            pdfmetrics.registerFont(TTFont(name, str(SKILL / "assets" / file)))
-        pdfmetrics.registerFontFamily("House", normal="House", bold="House-Bold", italic="House", boldItalic="House-Bold")
+        register_fonts()
         self.glyphs = pdfmetrics.getFont("House").face.charToGlyph
         self.profile, self.base, self.mm = profile, Path(base), mm
         self.size = A4
@@ -83,7 +94,7 @@ class Page:
         self.right = ParagraphStyle("right", parent=self.normal, alignment=TA_RIGHT)
         self.small = ParagraphStyle("small", parent=self.normal, fontSize=size - 1.5, leading=size * 1.25, textColor=self.grey)
         self.head = ParagraphStyle("head", parent=self.normal, fontName="House-Bold", fontSize=size + 1.5, leading=size * 1.6)
-        self.title_style = ParagraphStyle("title", parent=self.normal, fontName="House-Bold", fontSize=20, leading=24)
+        self.title_style = ParagraphStyle("title", parent=self.normal, fontName="House-Bold", fontSize=TITLE_SIZE, leading=TITLE_SIZE * 1.2)
         self.flow = []
         self.section = 0
 
@@ -122,13 +133,15 @@ class Page:
 
     # Blocks -----------------------------------------------------------------
     def letterhead(self, date_text):
+        """Company block. A header_image_path strip already shows the logo and contact details."""
         from reportlab.platypus import Spacer
         p = self.profile
         lines = [self.text(f"**{p['legal_name']}**"), self.text(p["address"], self.small)]
         ids = " · ".join(f"{k} {p[f]}" for k, f in (("GSTIN", "gstin"), ("PAN", "pan")) if p.get(f))
-        contact = " · ".join(p[f] for f in ("email", "phone") if p.get(f))
+        strip = self.profile.get("header_image_path")
+        contact = "" if strip else " · ".join(p[f] for f in ("email", "phone") if p.get(f))
         lines += [self.text(t, self.small) for t in (ids, contact) if t]
-        logo = self.picture("logo_path", 42, 14)
+        logo = None if strip else self.picture("logo_path", 42, 14)
         left = [logo, Spacer(1, 2 * self.mm), *lines] if logo else lines
         self.flow.append(self.grid([[left, self.text(date_text, self.right)]], [self.width * 0.75, self.width * 0.25]))
         self.space(7)
@@ -214,11 +227,27 @@ class Page:
 
     def save(self, out, name, mark=""):
         from reportlab.lib import colors
-        from reportlab.platypus import SimpleDocTemplate
+        from reportlab.platypus import BaseDocTemplate, Frame, NextPageTemplate, PageTemplate
+
+        strip = self.picture("header_image_path", self.size[0] / self.mm, 40)
+        top = 14 * self.mm
+        if strip:
+            top += 6 * self.mm + strip.drawHeight
+            self.flow = [NextPageTemplate("later"), *self.flow]
+
+        def first(canvas, doc):
+            if strip:
+                strip.drawOn(canvas, 0, self.size[1] - 7 * self.mm - strip.drawHeight)
+            page(canvas, doc)
 
         def page(canvas, doc):
             canvas.saveState()
             y = 11 * self.mm
+            if self.profile.get("cin"):
+                canvas.setFont("House", 6.5)
+                canvas.setFillColor(self.grey)
+                canvas.drawString(self.margin, y - 10, f"CIN {self.profile['cin']} · {self.profile['legal_name']} · "
+                                                       f"{self.profile['address']}")
             canvas.setStrokeColor(self.rule)
             canvas.line(self.margin, y + 9, self.size[0] - self.margin, y + 9)
             canvas.setFont("House", 7)
@@ -235,6 +264,10 @@ class Page:
 
         Path(out).parent.mkdir(parents=True, exist_ok=True)
         # ReportLab pads the text area by 6 points on each side; take that off so all blocks line up.
-        SimpleDocTemplate(str(out), pagesize=self.size, leftMargin=self.margin - 6, rightMargin=self.margin - 6,
-                          topMargin=14 * self.mm, bottomMargin=20 * self.mm, title=name,
-                          author=self.profile["legal_name"]).build(self.flow, onFirstPage=page, onLaterPages=page)
+        def template(name, top_margin, draw):
+            bottom = 20 * self.mm
+            frame = Frame(self.margin - 6, bottom, self.width + 12, self.size[1] - top_margin - bottom)
+            return PageTemplate(name, [frame], onPage=draw)
+
+        BaseDocTemplate(str(out), pagesize=self.size, title=name, author=self.profile["legal_name"], pageTemplates=[
+            template("first", top, first), template("later", 14 * self.mm, page)]).build(self.flow)

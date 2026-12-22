@@ -4,6 +4,7 @@
   "address": "Office address, City, State - PIN",
   "gstin": "FILL-ME",
   "pan": "FILL-ME",
+  "cin": "",
   "state_code": "24",
   "email": "accounts@example.com",
   "phone": "+91 00000 00000",
@@ -14,6 +15,7 @@
     "ifsc": "FILL-ME"
   },
   "logo_path": "",
+  "header_image_path": "",
   "stamp_path": "",
   "e_invoice_required": false
 }

@@ -125,7 +125,10 @@ def calculate(spec, profile):
     sums = {k: sum(i[k] for i in items) for k in ("taxable", "cgst", "sgst", "igst")}
     exact = sum(sums.values())
     total = exact.quantize(Decimal(1), ROUND_HALF_UP)
-    return {"kind": kind, "number": number, "date": issued, "client": {**client, "gstin": gstin},
+    received = money(Decimal(str(spec.get("amount_received", 0))))
+    if not 0 <= received <= total:
+        raise SpecError("amount_received must be between zero and the bill total")
+    return {"kind": kind, "received": received, "number": number, "date": issued, "client": {**client, "gstin": gstin},
             "place": place, "intra": intra, "items": items, **sums, "round_off": total - exact, "total": total}
 
 
@@ -223,6 +226,8 @@ def render(bill, spec, profile, out, base, mark=""):
     if bill["round_off"]:
         lines.append(("Round off", bill["round_off"]))
     page.totals(lines, "Total", bill["total"])
+    if bill["received"]:
+        page.totals([("Received", bill["received"])], "Balance due", bill["total"] - bill["received"])
     page.paragraph(f"**In words:** {rupees_in_words(bill['total'])}")
 
     for heading, key in (("Scope", "scope"), ("Terms", "terms")):
@@ -278,6 +283,8 @@ def main(argv=None):
     print(f"Place of supply: {STATES[bill['place']]} ({'CGST+SGST' if bill['intra'] else 'IGST'})")
     for key in ("taxable", "cgst", "sgst", "igst", "round_off", "total"):
         print(f"  {key:<10}{indian(bill[key]):>18}")
+    if untaxed := [i["description"] for i in bill["items"] if i["gst_rate"] == 0]:
+        print(f"CHECK WITH CA: no GST charged on {'; '.join(untaxed)}")
     if needs_irn:
         print("NOT RECORDED: get the IRN from the e-invoice portal, add it as 'irn', then run again.")
 

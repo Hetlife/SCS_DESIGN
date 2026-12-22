@@ -27,6 +27,12 @@ set `property_related` to `false`.
 | Turnkey interiors or construction with material | 9954 | 18% |
 | Property brokerage or commission | 9972 | 18% |
 
+Delivery, unloading, site visits and design work sold with a job normally carry the same GST as the job
+(composite supply, CGST Act s.8). Use 0% only when the CA has confirmed an exemption. Goods installed at a site,
+such as prefab cabins, are supplied where they are installed (IGST Act s.10).
+
+A discount goes on the line (`discount`), so tax is charged on the reduced price. Do not take it off after tax.
+
 Do not split one turnkey job into separate "design" and "goods" bills to get another rate.
 
 ### Sale of under-construction flats: not supported by the builder

@@ -25,5 +25,7 @@ Makes the PDF and records each invoice in the sales register, which `gst-filing`
 Each GSTIN has its own profile and its own register. If the firm has more than one, ask which one is billing.
 Allowed GST rates are in `config.json`; when a rate changes, update it there with the `checked` date.
 
+For an advance already paid, add `amount_received`; the bill then shows the balance due.
+
 To cancel or reduce an invoice after its return is filed, make a `credit_note` with
 `against: {"number": ..., "date": ...}`. Before filing, correct it with `--replace`.

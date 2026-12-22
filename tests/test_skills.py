@@ -9,13 +9,16 @@ from decimal import Decimal
 from pathlib import Path
 
 from openpyxl import load_workbook
+from PIL import Image
+from pptx import Presentation
 
 ROOT = Path(__file__).resolve().parent.parent
 SKILLS = ROOT / ".claude" / "skills"
-for name in ("company-documents", "design-language", "gst-billing", "gst-filing", "project-planning"):
+for name in ("company-documents", "design-language", "gst-billing", "gst-filing", "presentations", "project-planning"):
     sys.path.insert(0, str(SKILLS / name / "scripts"))
 
 import build_bill  # noqa: E402
+import build_deck  # noqa: E402
 import build_document  # noqa: E402
 import build_schedule  # noqa: E402
 import house  # noqa: E402
@@ -46,6 +49,13 @@ class Billing(unittest.TestCase):
 
     def test_property_state_is_required(self):
         del self.spec["project"]["state_code"]
+        with self.assertRaises(build_bill.SpecError):
+            build_bill.calculate(self.spec, self.profile)
+
+    def test_amount_received_cannot_exceed_total(self):
+        self.spec["amount_received"] = 100000
+        self.assertEqual(build_bill.calculate(self.spec, self.profile)["received"], D(100000))
+        self.spec["amount_received"] = 200000
         with self.assertRaises(build_bill.SpecError):
             build_bill.calculate(self.spec, self.profile)
 
@@ -213,6 +223,53 @@ class Documents(unittest.TestCase):
     def test_unprintable_letters_are_refused(self):
         with self.assertRaisesRegex(ValueError, "cannot print"):
             house.Page(self.profile, ROOT).text("નમસ્તે")
+
+
+class Slides(unittest.TestCase):
+    def setUp(self):
+        self.tmp = Path(self.enterContext(tempfile.TemporaryDirectory()))
+        Image.new("RGB", (400, 150), "red").save(self.tmp / "logo.png")
+        self.profile = {**json.loads((ROOT / "company/profile.example.json").read_text()), "logo_path": "logo.png"}
+        self.spec = json.loads((SKILLS / "presentations/examples/client_presentation.json").read_text())
+
+    def build(self, spec):
+        out = self.tmp / "deck.pptx"
+        build_deck.Deck(spec, self.profile, self.tmp, self.tmp).build(out)
+        return Presentation(out)
+
+    def test_example_uses_every_layout_and_opens(self):
+        self.assertEqual({s["layout"] for s in self.spec["slides"]}, set(build_deck.LAYOUTS))
+        deck = self.build(self.spec)
+        self.assertEqual(len(deck.slides), len(self.spec["slides"]))
+        self.assertAlmostEqual(deck.slide_width / deck.slide_height, 16 / 9, places=2)
+
+    def test_project_name_comes_from_the_deck_only(self):
+        self.spec["project"] = "Second Project"
+        deck = self.build(self.spec)
+        names = [s.text_frame.text for layout in deck.slide_layouts for s in layout.shapes if s.has_text_frame]
+        self.assertTrue(any("Second Project" in n for n in names))
+        self.assertFalse(any("Lake House" in n for n in names))
+
+    def test_pictures_are_cropped_not_stretched_and_drawings_are_whole(self):
+        for layout in ("view", "drawing"):
+            slide = self.build({"project": "P", "slides": [
+                {"layout": layout, "title": "T", "image": "logo.png"}]}).slides[0]
+            image = next(s for s in slide.shapes if s.shape_type == 13)
+            shown = (400 * (1 - image.crop_left - image.crop_right)) / (150 * (1 - image.crop_top - image.crop_bottom))
+            self.assertAlmostEqual(image.width / image.height, shown, places=2)
+            self.assertEqual(image.crop_left > 0, layout == "view")
+
+    def test_crowded_slides_are_refused(self):
+        for points in (["short"] * 7, ["many words " * 80] * 3):
+            with self.assertRaises(build_deck.DeckError):
+                self.build({"project": "P", "slides": [{"layout": "gallery", "title": "T", "images": [{"image": ""}],
+                                                        "points": points}]})
+
+    def test_standard_prints(self):
+        out = self.tmp / "standard.pdf"
+        done = run("design-language/scripts/build_standard.py", out, "--profile", ROOT / "company/profile.example.json")
+        self.assertEqual(done.returncode, 0, done.stderr)
+        self.assertTrue(out.exists())
 
 
 class Structure(unittest.TestCase):

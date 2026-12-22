@@ -8,7 +8,8 @@ Open this repo in Claude Code and ask in normal words. Claude picks the right sk
 |---|---|---|---|
 | Quotation, GST invoice, credit note | "Make a bill for stage 2 of the Ahmedabad house, ₹1,50,000" | `gst-billing` | PDF, and an entry in the sales register |
 | Any company document | "Make a work order for the tile contractor" | `company-documents` | PDF: letters, proposals, agreements, orders, minutes, receipts, handover, HR letters |
-| Our look and writing rules | "Make this slide in our style" | `design-language` | The same style on everything we send |
+| Slides | "Make a concept presentation for the lake house from these renders" | `presentations` | Editable PowerPoint that also opens in Google Slides |
+| The company standard | "Print our standard for the team" | `design-language` | One set of rules for A4 documents and slides, also as a PDF |
 | GST return | "Prepare December GST" | `gst-filing` | Excel with GSTR-1 and GSTR-3B figures, credit and tax to pay |
 | BOQ or estimate | "Make a BOQ from this drawing" | `boq` | Excel with measurements, BOQ, summary and contractor bill sheet |
 | Site help | "Turn these site notes into a daily report" | `site-help` | Reports, checklists, snag lists, material requests |
@@ -20,7 +21,7 @@ Five agents use these skills: `accounts-manager`, `document-manager`, `quantity-
 ## First-time setup
 
 1. Copy `company/profile.example.json` to `company/profile.json` and fill in the company details.
-   Add `logo_path` and `stamp_path` if you want them on bills (paths start from the `company` folder).
+   Add `header_image_path` (letterhead strip) or `logo_path`, and `stamp_path`. Paths start from the profile's folder.
 2. Run `pip install -r requirements.txt`.
 
 ## As the business grows
@@ -31,7 +32,8 @@ Five agents use these skills: `accounts-manager`, `document-manager`, `quantity-
 | GST rate or limit changes | Edit `config.json` in `gst-billing` or `gst-filing`, and update its `checked` date |
 | Turnover crosses ₹5 crore | Set `e_invoice_required` to `true` in the profile |
 | New type of document | Add one template file in `company-documents/templates/` |
-| New logo colours, font size or margins | Edit `tokens.json` in `design-language`. Every bill, document and Excel file follows |
+| New logo colours, font size or margins | Edit `tokens.json` in `design-language` and raise its version. Every bill, document, slide deck and Excel file follows |
+| New type of slide | Add one layout in `presentations` |
 | New kind of work, such as tenders, leases or payroll | Add one skill folder. Existing skills do not change |
 | New role in the team | Add one agent file that lists the skills it uses |
 
