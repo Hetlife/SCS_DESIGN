@@ -1,0 +1,18 @@
+{
+  "template": "work-order",
+  "number": "WO/26-27/001",
+  "date": "2026-12-22",
+  "subject": "Tile work",
+  "party": {"name": "Example Contractor (sample)", "address": "Sample Market, Ahmedabad, Gujarat"},
+  "project": {"name": "Sample residence", "address": "Plot 5, Sample Society, Ahmedabad"},
+  "items": [
+    {"item": "Vitrified tile flooring 600 x 600 mm, laying and grouting", "unit": "sqm", "qty": 120, "rate": 450},
+    {"item": "Bathroom wall tiles up to 2.4 m high", "unit": "sqm", "qty": 64, "rate": 520}
+  ],
+  "gst_rate": 18,
+  "start_date": "2027-01-04",
+  "finish_date": "2027-01-23",
+  "payment_terms": ["Running bill every 15 days, paid within 7 days of site measurement."],
+  "retention_percent": 5,
+  "defect_months": 12
+}

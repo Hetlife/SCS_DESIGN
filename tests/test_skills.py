@@ -12,11 +12,13 @@ from openpyxl import load_workbook
 
 ROOT = Path(__file__).resolve().parent.parent
 SKILLS = ROOT / ".claude" / "skills"
-for name in ("gst-billing", "gst-filing", "project-planning"):
+for name in ("company-documents", "design-language", "gst-billing", "gst-filing", "project-planning"):
     sys.path.insert(0, str(SKILLS / name / "scripts"))
 
 import build_bill  # noqa: E402
+import build_document  # noqa: E402
 import build_schedule  # noqa: E402
+import house  # noqa: E402
 import prepare_return  # noqa: E402
 
 D = Decimal
@@ -52,9 +54,9 @@ class Billing(unittest.TestCase):
         self.assertFalse(build_bill.gstin_ok(VALID_GSTIN[:-1] + "A"))
 
     def test_indian_format_and_words(self):
-        self.assertEqual(build_bill.indian(D("12345678.5")), "1,23,45,678.50")
-        self.assertEqual(build_bill.indian(D(999)), "999.00")
-        self.assertEqual(build_bill.words(1234567),
+        self.assertEqual(house.indian(D("12345678.5")), "1,23,45,678.50")
+        self.assertEqual(house.indian(D(999)), "999.00")
+        self.assertEqual(house.words(1234567),
                          "Twelve Lakh Thirty Four Thousand Five Hundred Sixty Seven")
 
     def test_placeholder_profile_refused(self):
@@ -154,6 +156,63 @@ class Boq(unittest.TestCase):
             path.write_text(json.dumps(spec))
             self.assertIn("RATES NEEDED: F2", run("boq/scripts/build_boq.py", path, out).stdout)
             self.assertEqual(load_workbook(out).sheetnames, ["Summary", "BOQ", "Measurements", "RA Bill"])
+
+
+class Documents(unittest.TestCase):
+    profile = json.loads((ROOT / "company/profile.example.json").read_text())
+
+    @staticmethod
+    def fake_spec(name, template, with_optional):
+        """Made-up values for every field, following the template's own description of itself."""
+        tables = {b["table"]: b for b in build_document.tables(template["blocks"])}
+        lists = set(re.findall(r'"@(\w+)"', json.dumps(template)))
+        spec = {"template": name, "number": "T/1", "date": "2026-12-22", "party": {"name": "P", "address": "A"}}
+        fields = {**template["required"], **(template.get("optional", {}) if with_optional else {})}
+        for field in fields:
+            if field in tables:
+                spec[field] = [{c["key"]: 100 if c.get("type") else "x" for c in tables[field]["columns"]
+                                if not {"product", "percent_of"} & set(c)}]
+            elif field in lists:
+                spec[field] = ["one", "two"]
+            else:
+                spec[field] = 18 if field in ("gst_rate", *template.get("money", [])) else "value"
+        return spec
+
+    def test_every_template_builds_with_and_without_optional_fields(self):
+        for path in build_document.TEMPLATES.glob("*.json"):
+            template = json.loads(path.read_text(encoding="utf-8"))
+            for with_optional in (True, False):
+                with self.subTest(path.stem, optional=with_optional), tempfile.TemporaryDirectory() as tmp:
+                    out = Path(tmp) / "d.pdf"
+                    build_document.render(self.fake_spec(path.stem, template, with_optional), self.profile, ROOT, out)
+                    self.assertGreater(out.stat().st_size, 1000)
+
+    def test_templates_only_use_fields_they_declare(self):
+        for path in build_document.TEMPLATES.glob("*.json"):
+            with self.subTest(path.stem):
+                template = json.loads(path.read_text(encoding="utf-8"))
+                money = template.get("money", [])
+                declared = {*template["required"], *template.get("optional", {}), *build_document.SUPPLIED,
+                            *(f"{m}_words" for m in money)}
+                text = json.dumps(template["blocks"])
+                used = set(re.findall(r"\{(\w+)\}", text)) | set(re.findall(r'"@(\w+)"', text))
+                used |= {b["table"] for b in build_document.tables(template["blocks"])}
+                self.assertEqual(used - declared, set())
+                self.assertEqual(set(template["required"]) - used, set(), "required but never printed")
+
+    def test_missing_fields_and_bad_percentages_are_refused(self):
+        spec = json.loads((SKILLS / "company-documents/examples/fee_proposal.json").read_text())
+        with tempfile.TemporaryDirectory() as tmp:
+            out = Path(tmp) / "d.pdf"
+            with self.assertRaisesRegex(build_document.SpecError, "fee"):
+                build_document.render({k: v for k, v in spec.items() if k != "fee"}, self.profile, ROOT, out)
+            spec["stages"][0]["percent"] = 10
+            with self.assertRaisesRegex(build_document.SpecError, "add up to 90"):
+                build_document.render(spec, self.profile, ROOT, out)
+
+    def test_unprintable_letters_are_refused(self):
+        with self.assertRaisesRegex(ValueError, "cannot print"):
+            house.Page(self.profile, ROOT).text("નમસ્તે")
 
 
 class Structure(unittest.TestCase):

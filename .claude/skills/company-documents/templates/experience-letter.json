@@ -1,0 +1,32 @@
+{
+  "use": "Confirm a past employee's role and dates",
+  "title": "Experience letter",
+  "party": "Issued to",
+  "required": {
+    "role": "last job title",
+    "from_date": "joining date",
+    "to_date": "last working date"
+  },
+  "optional": {
+    "work": "one sentence on their work"
+  },
+  "blocks": [
+    {
+      "text": "To whom it may concern"
+    },
+    {
+      "text": "This is to confirm that **{party_name}** worked with {company} as {role} from {from_date} to {to_date}."
+    },
+    {
+      "text": "{work}"
+    },
+    {
+      "text": "We wish them well in their future work."
+    },
+    {
+      "sign": [
+        "{company}"
+      ]
+    }
+  ]
+}

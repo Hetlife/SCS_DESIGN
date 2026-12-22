@@ -7,17 +7,22 @@ Sheets: Summary, BOQ, Measurements, RA Bill. See examples/boq.json for the forma
 """
 import json
 import sys
+from datetime import date
 from pathlib import Path
 
 from openpyxl import Workbook
 from openpyxl.styles import Alignment, Border, Font, PatternFill, Side
 
-BOLD = Font(bold=True)
-HEAD = PatternFill("solid", fgColor="DDE3EC")
-SECTION = PatternFill("solid", fgColor="F1F4F8")
-INPUT = PatternFill("solid", fgColor="FFF6D6")
-LINE = Border(bottom=Side(style="thin", color="D0D5DD"))
-MONEY = "#,##0.00"
+sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "design-language" / "scripts"))
+from house import XLSX_FONT, XLSX_MONEY, xlsx_color  # noqa: E402
+
+BOLD = Font(name=XLSX_FONT, bold=True)
+BOLD_ACCENT = Font(name=XLSX_FONT, bold=True, color=xlsx_color("accent"))
+INPUT = PatternFill("solid", fgColor=xlsx_color("input"))
+LINE = Border(bottom=Side(style="thin", color=xlsx_color("rule")))
+HEAD_LINE = Border(bottom=Side(style="medium", color=xlsx_color("ink")))
+TOTAL_LINE = Border(top=Side(style="medium", color=xlsx_color("accent")))
+MONEY = XLSX_MONEY
 QTY = "#,##0.000"
 
 
@@ -28,7 +33,7 @@ def fail(message):
 def header(ws, row, titles, widths):
     for n, (title, width) in enumerate(zip(titles, widths), 1):
         cell = ws.cell(row, n, title)
-        cell.font, cell.fill = BOLD, HEAD
+        cell.font, cell.border = BOLD, HEAD_LINE
         cell.alignment = Alignment(wrap_text=True, vertical="center")
         ws.column_dimensions[cell.column_letter].width = width
     ws.freeze_panes = ws.cell(row + 1, 1)
@@ -38,17 +43,15 @@ def header(ws, row, titles, widths):
     ws.sheet_properties.pageSetUpPr.fitToPage = True
 
 
-def fill(ws, row, values, formats=None, bold=False, color=None):
+def fill(ws, row, values, formats=None, font=None, border=LINE):
     for n, value in enumerate(values, 1):
         cell = ws.cell(row, n, value)
-        cell.border = LINE
+        cell.border = border
         cell.alignment = Alignment(wrap_text=True, vertical="top")
         if formats and formats.get(n):
             cell.number_format = formats[n]
-        if bold:
-            cell.font = BOLD
-        if color:
-            cell.fill = color
+        if font:
+            cell.font = font
 
 
 def validate(spec):
@@ -92,8 +95,8 @@ def build(spec):
     abstract, blanks = [], []
     for index, section in enumerate(spec["sections"], 1):
         label = f"{index}. {section['name']}"
-        fill(boq, b, [label] + [None] * 6, bold=True, color=SECTION)
-        fill(ra, r, [label] + [None] * 10, bold=True, color=SECTION)
+        fill(boq, b, [label] + [None] * 6, font=BOLD_ACCENT)
+        fill(ra, r, [label] + [None] * 10, font=BOLD_ACCENT)
         b, r = b + 1, r + 1
         first = b
         for item in section["items"]:
@@ -123,7 +126,7 @@ def build(spec):
                 ra.cell(r, col).fill = INPUT
             b, r = b + 1, r + 1
         fill(boq, b, [None, f"Total: {section['name']}", None, None, None, f"=SUM(F{first}:F{b - 1})", None],
-             {6: MONEY}, bold=True)
+             {6: MONEY}, font=BOLD)
         abstract.append((label, b))
         b += 2
         r += 1
@@ -132,7 +135,7 @@ def build(spec):
     retention = spec.get("retention_percent", 5)
     gst = spec.get("gst_percent", 18)
     fill(ra, r, [None, "Value of work"] + [None] * 6 + [f"=SUM(I2:I{last})", f"=SUM(J2:J{last})", None],
-         {9: MONEY, 10: MONEY}, bold=True)
+         {9: MONEY, 10: MONEY}, font=BOLD)
     fill(ra, r + 1, [None, "GST %", None, None, gst] + [None] * 3 +
          [f"=ROUND(I{r}*E{r + 1}/100,2)", f"=ROUND(J{r}*E{r + 1}/100,2)", None], {9: MONEY, 10: MONEY})
     fill(ra, r + 2, [None, "Less retention % (on value of work)", None, None, retention] + [None] * 3 +
@@ -140,32 +143,33 @@ def build(spec):
     fill(ra, r + 3, [None, "Less advance recovery and other deductions (enter as minus)"] + [None] * 6 + [0, 0, None],
          {9: MONEY, 10: MONEY})
     fill(ra, r + 4, [None, "Payable before TDS"] + [None] * 6 + [f"=SUM(I{r}:I{r + 3})", f"=SUM(J{r}:J{r + 3})", None],
-         {9: MONEY, 10: MONEY}, bold=True)
+         {9: MONEY, 10: MONEY}, font=BOLD)
     for row, cols in ((r + 1, (5,)), (r + 2, (5,)), (r + 3, (9, 10))):
         for col in cols:
             ra.cell(row, col).fill = INPUT
 
     summary.column_dimensions["A"].width, summary.column_dimensions["B"].width = 52, 20
-    summary["A1"], summary["A1"].font = spec["project"], Font(bold=True, size=14)
+    summary["A1"], summary["A1"].font = spec["project"], Font(name=XLSX_FONT, bold=True, size=14)
     summary["A2"] = f"Client: {spec.get('client', '')}"
-    summary["A3"] = f"Location: {spec.get('location', '')}    Date: {spec.get('date', '')}    Revision: {spec.get('revision', 'R0')}"
+    day = f"{date.fromisoformat(spec['date']):%d-%m-%Y}" if spec.get("date") else ""
+    summary["A3"] = f"Location: {spec.get('location', '')}    Date: {day}    Revision: {spec.get('revision', 'R0')}"
     row = 5
-    fill(summary, row, ["Section", "Amount (₹)"], bold=True, color=HEAD)
+    fill(summary, row, ["Section", "Amount (₹)"], font=BOLD, border=HEAD_LINE)
     for label, source in abstract:
         row += 1
         fill(summary, row, [label, f"=BOQ!F{source}"], {2: MONEY})
     work = row + 1
-    fill(summary, work, ["Work total", f"=SUM(B6:B{row})"], {2: MONEY}, bold=True)
+    fill(summary, work, ["Work total", f"=SUM(B6:B{row})"], {2: MONEY}, font=BOLD)
     contingency = spec.get("contingency_percent", 0)
     fill(summary, work + 1, [f"Contingency {contingency}%", f"=ROUND(B{work}*{contingency}/100,2)"], {2: MONEY})
     fill(summary, work + 2, [f"GST {gst}%", f"=ROUND((B{work}+B{work + 1})*{gst}/100,2)"], {2: MONEY})
-    fill(summary, work + 3, ["Grand total", f"=SUM(B{work}:B{work + 2})"], {2: MONEY}, bold=True)
+    fill(summary, work + 3, ["Grand total", f"=SUM(B{work}:B{work + 2})"], {2: MONEY}, font=BOLD, border=TOTAL_LINE)
     row = work + 5
     if blanks:
-        summary.cell(row, 1, f"INCOMPLETE: rates needed for {', '.join(blanks)}").font = Font(bold=True, color="B42318")
+        summary.cell(row, 1, f"INCOMPLETE: rates needed for {', '.join(blanks)}").font = BOLD_ACCENT
         row += 1
     notes = [f"Assumption: {n}" for n in spec.get("assumptions", [])] + [f"Not included: {n}" for n in spec.get("exclusions", [])]
-    for note in notes + ["Yellow cells are for you to fill in or change."]:
+    for note in notes + ["Shaded cells are for you to fill in or change."]:
         cell = summary.cell(row, 1, note)
         cell.alignment = Alignment(wrap_text=True, vertical="top")
         row += 1

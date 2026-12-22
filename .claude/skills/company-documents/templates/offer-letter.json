@@ -1,0 +1,73 @@
+{
+  "use": "Job offer to a new team member",
+  "title": "Offer letter",
+  "party": "Candidate",
+  "review": "Have the owner and a labour law adviser check pay structure and terms.",
+  "money": [
+    "annual_pay"
+  ],
+  "required": {
+    "role": "job title",
+    "join_date": "joining date",
+    "annual_pay": "yearly cost to company in rupees",
+    "work_place": "place of work",
+    "probation_months": "months of probation",
+    "notice_days": "notice period in days",
+    "reply_by": "last date to accept"
+  },
+  "optional": {
+    "reports_to": "manager",
+    "duties": "list of main duties",
+    "benefits": "list of benefits"
+  },
+  "blocks": [
+    {
+      "text": "We are pleased to offer you the role of **{role}** at {company}."
+    },
+    {
+      "section": "Terms",
+      "blocks": [
+        {
+          "bullets": [
+            "Joining date: {join_date}",
+            "Place of work: {work_place}",
+            "Reports to: {reports_to}",
+            "Yearly cost to company: {annual_pay} ({annual_pay_words}), less deductions required by law",
+            "Probation: {probation_months} months",
+            "Notice period: {notice_days} days from either side"
+          ]
+        }
+      ]
+    },
+    {
+      "section": "Main duties",
+      "blocks": [
+        {
+          "bullets": "@duties"
+        }
+      ]
+    },
+    {
+      "section": "Benefits",
+      "blocks": [
+        {
+          "bullets": "@benefits"
+        }
+      ]
+    },
+    {
+      "section": "Acceptance",
+      "blocks": [
+        {
+          "text": "This offer depends on satisfactory documents and references. Please sign and return it by {reply_by}."
+        }
+      ]
+    },
+    {
+      "sign": [
+        "{company}",
+        "{party_name}"
+      ]
+    }
+  ]
+}

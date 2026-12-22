@@ -1,0 +1,67 @@
+{
+  "use": "Keep shared information confidential with a vendor, partner or employee",
+  "title": "Confidentiality agreement",
+  "party": "Other party",
+  "review": "Have a lawyer read it before it is signed, and check the stamp duty for the state.",
+  "required": {
+    "purpose": "why information is being shared",
+    "years": "how many years it lasts",
+    "court_city": "city whose courts have jurisdiction"
+  },
+  "blocks": [
+    {
+      "text": "{company} and {party_name} will share information for this purpose: {purpose}."
+    },
+    {
+      "section": "What is confidential",
+      "blocks": [
+        {
+          "text": "Drawings, designs, costs, rates, client details, business plans and anything marked or reasonably understood to be confidential, in any form."
+        }
+      ]
+    },
+    {
+      "section": "Duties",
+      "blocks": [
+        {
+          "numbered": [
+            "Use the information only for the purpose above.",
+            "Share it only with people who need it for that purpose and who have the same duty.",
+            "Protect it with reasonable care, and report any leak at once.",
+            "Return or delete it when asked, except copies the law requires."
+          ]
+        }
+      ]
+    },
+    {
+      "section": "Exceptions",
+      "blocks": [
+        {
+          "text": "These duties do not cover information that is public without a breach, was already known, was received lawfully from someone else, was developed independently, or must be disclosed by law. In that last case, tell the other side first where the law allows."
+        }
+      ]
+    },
+    {
+      "section": "Term",
+      "blocks": [
+        {
+          "text": "This agreement lasts {years} years from its date. No rights in the information are transferred."
+        }
+      ]
+    },
+    {
+      "section": "Law",
+      "blocks": [
+        {
+          "text": "Indian law applies and the courts at {court_city} have jurisdiction."
+        }
+      ]
+    },
+    {
+      "sign": [
+        "{company}",
+        "{party_name}"
+      ]
+    }
+  ]
+}

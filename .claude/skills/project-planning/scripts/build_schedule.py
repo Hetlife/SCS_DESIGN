@@ -12,13 +12,16 @@ from datetime import date, timedelta
 from pathlib import Path
 
 from openpyxl import Workbook
-from openpyxl.styles import Alignment, Font, PatternFill
+from openpyxl.styles import Alignment, Border, Font, PatternFill, Side
 from openpyxl.utils import get_column_letter
 
+sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "design-language" / "scripts"))
+from house import XLSX_FONT, xlsx_color  # noqa: E402
+
 DAYS = ["mon", "tue", "wed", "thu", "fri", "sat", "sun"]
-HEAD = PatternFill("solid", fgColor="DDE3EC")
-BAR = PatternFill("solid", fgColor="7A9CC6")
-CRITICAL = PatternFill("solid", fgColor="D9795D")
+HEAD_LINE = Border(bottom=Side(style="medium", color=xlsx_color("ink")))
+BAR = PatternFill("solid", fgColor=xlsx_color("grey"))
+CRITICAL = PatternFill("solid", fgColor=xlsx_color("accent"))
 
 
 def fail(message):
@@ -106,7 +109,7 @@ def main():
     book = Workbook()
     ws = book.active
     ws.title = "Schedule"
-    ws["A1"], ws["A1"].font = spec["project"], Font(bold=True, size=14)
+    ws["A1"], ws["A1"].font = spec["project"], Font(name=XLSX_FONT, bold=True, size=14)
     ws["A2"] = (f"Start {calendar[0]:%d-%m-%Y}, finish {calendar[-1]:%d-%m-%Y}, {len(calendar)} working days. "
                 f"Status on {args.as_of:%d-%m-%Y}. Orange = critical: a delay here delays handover.")
     titles = ["ID", "Task", "Responsible", "After", "Days", "Start", "Finish", "Spare days", "Order by",
@@ -119,7 +122,7 @@ def main():
         monday += timedelta(days=7)
     for n, title in enumerate(titles + weeks, 1):
         cell = ws.cell(4, n, title)
-        cell.font, cell.fill = Font(bold=True), HEAD
+        cell.font, cell.border = Font(name=XLSX_FONT, bold=True), HEAD_LINE
         cell.alignment = Alignment(wrap_text=True, vertical="center")
         if n > len(titles):
             cell.number_format = "dd mmm"

@@ -1,0 +1,121 @@
+{
+  "use": "Order to a contractor for site work",
+  "title": "Work order",
+  "party": "Contractor",
+  "required": {
+    "items": "items of work",
+    "start_date": "start date",
+    "finish_date": "finish date",
+    "payment_terms": "list of payment terms"
+  },
+  "optional": {
+    "gst_rate": "GST percent; leave out if rates exclude GST",
+    "retention_percent": "percent held back from each bill",
+    "defect_months": "months the contractor repairs defects free",
+    "delay_deduction": "agreed deduction for delay",
+    "special_terms": "list of extra terms"
+  },
+  "blocks": [
+    {
+      "text": "Please carry out the work below at the site named above, following the approved drawings and specification."
+    },
+    {
+      "section": "Work and rates",
+      "blocks": [
+        {
+          "table": "items",
+          "columns": [
+            {
+              "key": "item",
+              "label": "Item",
+              "width": 40
+            },
+            {
+              "key": "unit",
+              "label": "Unit",
+              "width": 9
+            },
+            {
+              "key": "qty",
+              "label": "Qty",
+              "width": 10,
+              "type": "number"
+            },
+            {
+              "key": "rate",
+              "label": "Rate (₹)",
+              "width": 16,
+              "type": "money"
+            },
+            {
+              "key": "amount",
+              "label": "Amount (₹)",
+              "width": 19,
+              "type": "money",
+              "product": [
+                "qty",
+                "rate"
+              ]
+            }
+          ],
+          "total": "amount",
+          "words": true
+        },
+        {
+          "text": "Payment is for quantities measured on site at these rates, not for the estimated quantities above."
+        }
+      ]
+    },
+    {
+      "section": "Time",
+      "blocks": [
+        {
+          "bullets": [
+            "Start: {start_date}",
+            "Finish: {finish_date}",
+            "Delay: {delay_deduction}"
+          ]
+        }
+      ]
+    },
+    {
+      "section": "Payment",
+      "blocks": [
+        {
+          "numbered": "@payment_terms"
+        },
+        {
+          "bullets": [
+            "{retention_percent}% of each bill is held back as retention.",
+            "TDS is deducted as the law requires."
+          ]
+        }
+      ]
+    },
+    {
+      "section": "Conditions",
+      "blocks": [
+        {
+          "numbered": [
+            "No extra or changed work starts without our written change order.",
+            "Get samples approved before buying material.",
+            "Work that will be covered up must be inspected first.",
+            "The contractor repairs or replaces defective work at their own cost.",
+            "The contractor repairs defects free for {defect_months} months after completion.",
+            "The contractor provides safety equipment, insurance for workers and all labour law compliance.",
+            "The contractor keeps the site clean and removes their debris."
+          ]
+        },
+        {
+          "numbered": "@special_terms"
+        }
+      ]
+    },
+    {
+      "sign": [
+        "{company}",
+        "{party_name}"
+      ]
+    }
+  ]
+}

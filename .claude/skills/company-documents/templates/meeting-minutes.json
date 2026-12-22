@@ -1,0 +1,80 @@
+{
+  "use": "Record of a client, site or contractor meeting",
+  "title": "Minutes of meeting",
+  "party": "Meeting with",
+  "required": {
+    "attendees": "list of names and firms",
+    "actions": "action items"
+  },
+  "optional": {
+    "place": "place or call",
+    "discussion": "list of points discussed",
+    "decisions": "list of decisions",
+    "next_meeting": "next meeting date and time"
+  },
+  "blocks": [
+    {
+      "text": "Place: {place}"
+    },
+    {
+      "section": "Present",
+      "blocks": [
+        {
+          "bullets": "@attendees"
+        }
+      ]
+    },
+    {
+      "section": "Discussed",
+      "blocks": [
+        {
+          "numbered": "@discussion"
+        }
+      ]
+    },
+    {
+      "section": "Decided",
+      "blocks": [
+        {
+          "numbered": "@decisions"
+        }
+      ]
+    },
+    {
+      "section": "Actions",
+      "blocks": [
+        {
+          "table": "actions",
+          "columns": [
+            {
+              "key": "action",
+              "label": "Action",
+              "width": 50
+            },
+            {
+              "key": "who",
+              "label": "Who",
+              "width": 24
+            },
+            {
+              "key": "by",
+              "label": "By",
+              "width": 16
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "section": "Next meeting",
+      "blocks": [
+        {
+          "text": "{next_meeting}"
+        }
+      ]
+    },
+    {
+      "text": "Please tell us in writing within 3 days if anything here is wrong."
+    }
+  ]
+}

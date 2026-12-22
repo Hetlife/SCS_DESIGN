@@ -1,0 +1,77 @@
+{
+  "use": "Project or site handover to the client",
+  "title": "Handover certificate",
+  "party": "Client",
+  "required": {
+    "handover_date": "date of handover",
+    "work_done": "list of completed work"
+  },
+  "optional": {
+    "pending": "open points",
+    "papers": "list of keys, warranties, manuals and drawings given",
+    "defect_until": "last date for free defect repair"
+  },
+  "blocks": [
+    {
+      "text": "The project named above is handed over to {party_name} on {handover_date}."
+    },
+    {
+      "section": "Completed work",
+      "blocks": [
+        {
+          "bullets": "@work_done"
+        }
+      ]
+    },
+    {
+      "section": "Still to be done",
+      "blocks": [
+        {
+          "table": "pending",
+          "columns": [
+            {
+              "key": "point",
+              "label": "Point",
+              "width": 50
+            },
+            {
+              "key": "who",
+              "label": "Who",
+              "width": 24
+            },
+            {
+              "key": "by",
+              "label": "By",
+              "width": 16
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "section": "Given to the client",
+      "blocks": [
+        {
+          "numbered": "@papers"
+        }
+      ]
+    },
+    {
+      "section": "Defect repair",
+      "blocks": [
+        {
+          "text": "Report defects in our work in writing by {defect_until}. This does not cover misuse, normal wear or changes made by others. Product warranties are given by their makers."
+        }
+      ]
+    },
+    {
+      "text": "This certificate records the handover between the parties. It is not an occupancy or completion certificate from any authority."
+    },
+    {
+      "sign": [
+        "{company}",
+        "{party_name}"
+      ]
+    }
+  ]
+}

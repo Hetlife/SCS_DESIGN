@@ -1,0 +1,68 @@
+{
+  "use": "List of drawings sent, with revisions",
+  "title": "Drawing transmittal",
+  "party": "Sent to",
+  "required": {
+    "purpose": "such as approval, construction or information",
+    "drawings": "drawings sent"
+  },
+  "optional": {
+    "sent_by": "such as email or printed set",
+    "remarks": "list of remarks"
+  },
+  "blocks": [
+    {
+      "text": "Sent for: **{purpose}**"
+    },
+    {
+      "text": "Sent by: {sent_by}"
+    },
+    {
+      "section": "Drawings",
+      "blocks": [
+        {
+          "table": "drawings",
+          "columns": [
+            {
+              "key": "number",
+              "label": "Number",
+              "width": 20
+            },
+            {
+              "key": "title",
+              "label": "Title",
+              "width": 44
+            },
+            {
+              "key": "revision",
+              "label": "Revision",
+              "width": 14
+            },
+            {
+              "key": "date",
+              "label": "Date",
+              "width": 16
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "section": "Remarks",
+      "blocks": [
+        {
+          "bullets": "@remarks"
+        }
+      ]
+    },
+    {
+      "text": "Destroy or mark older revisions as replaced. Do not measure sizes off the drawing; ask if a dimension is missing."
+    },
+    {
+      "sign": [
+        "{company}",
+        "{party_name}"
+      ]
+    }
+  ]
+}

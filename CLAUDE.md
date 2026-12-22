@@ -12,6 +12,8 @@ design and real estate firm. The people using them are not programmers, so expla
 - Never invent a GSTIN, rate, quantity, amount or test result. Ask, or mark it missing.
 - Tax rules change. Before relying on a rate or due date, look at the "checked" date in the skill; if it is over
   three months old, check again and update it with the source.
+- Everything the company sends follows the `design-language` skill. Scripts take colours and layout from it; do not set
+  their own.
 - Amounts in ₹ with Indian commas. Dates as DD-MM-YYYY for people and YYYY-MM-DD in data files.
 
 ## Working here

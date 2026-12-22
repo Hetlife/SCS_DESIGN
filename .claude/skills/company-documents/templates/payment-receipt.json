@@ -1,0 +1,45 @@
+{
+  "use": "Acknowledge money received (not a GST receipt voucher)",
+  "title": "Payment receipt",
+  "party": "Received from",
+  "money": [
+    "amount"
+  ],
+  "required": {
+    "amount": "amount received",
+    "received_date": "date received",
+    "mode": "bank transfer, cheque, UPI",
+    "against": "what it is for, with invoice or proposal number"
+  },
+  "optional": {
+    "reference": "UTR or cheque number",
+    "balance": "amount still to pay"
+  },
+  "blocks": [
+    {
+      "text": "We have received **{amount}** ({amount_words})."
+    },
+    {
+      "section": "Payment",
+      "blocks": [
+        {
+          "bullets": [
+            "Date received: {received_date}",
+            "Mode: {mode}",
+            "Reference: {reference}",
+            "For: {against}",
+            "Balance: {balance}"
+          ]
+        }
+      ]
+    },
+    {
+      "text": "A cheque counts as paid once it clears. This is not a tax invoice or a GST receipt voucher."
+    },
+    {
+      "sign": [
+        "{company}"
+      ]
+    }
+  ]
+}

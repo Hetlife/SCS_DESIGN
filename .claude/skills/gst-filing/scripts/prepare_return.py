@@ -19,8 +19,11 @@ from decimal import Decimal, InvalidOperation
 from pathlib import Path
 
 from openpyxl import Workbook
-from openpyxl.styles import Font, PatternFill
+from openpyxl.styles import Border, Font, Side
 from openpyxl.utils import get_column_letter
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "design-language" / "scripts"))
+from house import XLSX_FONT, XLSX_MONEY, xlsx_color  # noqa: E402
 
 TAXES = ("igst", "cgst", "sgst")
 CONFIG = json.loads((Path(__file__).resolve().parent.parent / "config.json").read_text(encoding="utf-8"))
@@ -115,8 +118,8 @@ def sheet(book, title, header, rows, notes=()):
         ws.append([note])
     ws.append(header)
     for cell in ws[ws.max_row]:
-        cell.font = Font(bold=True)
-        cell.fill = PatternFill("solid", fgColor="E3E8EF")
+        cell.font = Font(name=XLSX_FONT, bold=True)
+        cell.border = Border(bottom=Side(style="medium", color=xlsx_color("ink")))
     ws.freeze_panes = f"A{ws.max_row + 1}"
     for row in rows:
         ws.append(row)
@@ -126,7 +129,7 @@ def sheet(book, title, header, rows, notes=()):
     for row in ws.iter_rows():
         for cell in row:
             if isinstance(cell.value, Decimal):
-                cell.number_format = "#,##0.00"
+                cell.number_format = XLSX_MONEY
             elif isinstance(cell.value, date):
                 cell.number_format = "dd-mm-yyyy"
     return ws

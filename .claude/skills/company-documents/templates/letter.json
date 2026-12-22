@@ -1,0 +1,37 @@
+{
+  "use": "Any formal letter on the company letterhead",
+  "title": "Letter",
+  "party": "To",
+  "required": {
+    "body": "list of paragraphs",
+    "closing": "such as Yours sincerely"
+  },
+  "optional": {
+    "greeting": "such as Dear Ms Shah,",
+    "enclosures": "list of enclosed papers"
+  },
+  "blocks": [
+    {
+      "text": "{greeting}"
+    },
+    {
+      "text": "@body"
+    },
+    {
+      "text": "{closing}"
+    },
+    {
+      "sign": [
+        "{company}"
+      ]
+    },
+    {
+      "section": "Enclosed",
+      "blocks": [
+        {
+          "numbered": "@enclosures"
+        }
+      ]
+    }
+  ]
+}

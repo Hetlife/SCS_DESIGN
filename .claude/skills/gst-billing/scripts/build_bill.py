@@ -18,16 +18,9 @@ import sys
 from datetime import date
 from decimal import Decimal, ROUND_HALF_UP
 from pathlib import Path
-from xml.sax.saxutils import escape
 
-from reportlab.lib import colors
-from reportlab.lib.enums import TA_CENTER, TA_RIGHT
-from reportlab.lib.pagesizes import A4
-from reportlab.lib.styles import ParagraphStyle
-from reportlab.lib.units import mm
-from reportlab.pdfbase import pdfmetrics
-from reportlab.pdfbase.ttfonts import TTFont
-from reportlab.platypus import Image, KeepTogether, Paragraph, SimpleDocTemplate, Spacer, Table, TableStyle
+sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "design-language" / "scripts"))
+from house import Page, indian, money, rupees_in_words  # noqa: E402
 
 STATES = {
     "01": "Jammu and Kashmir", "02": "Himachal Pradesh", "03": "Punjab", "04": "Chandigarh",
@@ -49,18 +42,10 @@ REGISTER_FIELDS = [
     "qty", "unit", "gst_rate", "taxable", "cgst", "sgst", "igst", "doc_total",
     "against_number", "against_date",
 ]
-CENT = Decimal("0.01")
-INK = colors.HexColor("#1f2a37")
-RULE = colors.HexColor("#c9ced6")
-BAND = colors.HexColor("#eef1f5")
 
 
 class SpecError(Exception):
     pass
-
-
-def money(value):
-    return Decimal(value).quantize(CENT, ROUND_HALF_UP)
 
 
 def gstin_ok(gstin):
@@ -73,31 +58,6 @@ def gstin_ok(gstin):
         product = chars.index(ch) * (2 if i % 2 else 1)
         total += product // 36 + product % 36
     return gstin[14] == chars[(36 - total % 36) % 36]
-
-
-def indian(value):
-    """1234567.5 -> 12,34,567.50"""
-    sign = "-" if value < 0 else ""
-    whole, frac = f"{abs(money(value)):.2f}".split(".")
-    if len(whole) > 3:
-        head, tail = whole[:-3], whole[-3:]
-        head = re.sub(r"(?<=\d)(?=(\d\d)+$)", ",", head)
-        whole = f"{head},{tail}"
-    return f"{sign}{whole}.{frac}"
-
-
-def words(n):
-    ones = ("Zero One Two Three Four Five Six Seven Eight Nine Ten Eleven Twelve Thirteen Fourteen "
-            "Fifteen Sixteen Seventeen Eighteen Nineteen").split()
-    tens = "_ _ Twenty Thirty Forty Fifty Sixty Seventy Eighty Ninety".split()
-    if n < 20:
-        return ones[n]
-    if n < 100:
-        return tens[n // 10] + (f" {ones[n % 10]}" if n % 10 else "")
-    for size, name in ((10**7, "Crore"), (10**5, "Lakh"), (1000, "Thousand"), (100, "Hundred")):
-        if n >= size:
-            rest = n % size
-            return f"{words(n // size)} {name}" + (f" {words(rest)}" if rest else "")
 
 
 def financial_year(d):
@@ -214,127 +174,68 @@ def write_register(path, rows):
     os.replace(temp, path)
 
 
-def render(bill, spec, profile, out, base, stamp_text=""):
-    assets = Path(__file__).resolve().parent.parent / "assets"
-    pdfmetrics.registerFont(TTFont("Body", str(assets / "DejaVuSans.ttf")))
-    pdfmetrics.registerFont(TTFont("Bold", str(assets / "DejaVuSans-Bold.ttf")))
-    pdfmetrics.registerFontFamily("Body", normal="Body", bold="Bold", italic="Body", boldItalic="Bold")
-    normal = ParagraphStyle("n", fontName="Body", fontSize=8, leading=11, textColor=INK)
-    right = ParagraphStyle("r", parent=normal, alignment=TA_RIGHT)
-    head = ParagraphStyle("h", parent=normal, fontName="Bold", fontSize=13, leading=17)
-    title = ParagraphStyle("t", parent=normal, fontName="Bold", fontSize=12, leading=16, alignment=TA_CENTER)
-    P = lambda text, style=normal: Paragraph(text, style)
-    e = lambda value: escape(str(value or ""))
+def render(bill, spec, profile, out, base, mark=""):
+    page = Page(profile, base)
+    day = lambda value: f"{date.fromisoformat(value):%d-%m-%Y}"
     num = lambda d: format(d.normalize(), "f")
-    width = A4[0] - 30 * mm
+    client, project, kind = bill["client"], spec.get("project", {}), bill["kind"]
 
-    def picture(key, w, h):
-        if not profile.get(key):
-            return ""
-        path = base / profile[key]
-        if not path.exists():
-            raise SpecError(f"{key} not found: {path}")
-        return Image(str(path), width=w, height=h, kind="proportional")
+    page.letterhead(f"{bill['date']:%d-%m-%Y}")
+    page.title(TITLES[kind], f"No. {bill['number']}")
 
-    seller = [P(e(profile["legal_name"]), head), P(e(profile["address"])),
-              P(f"<b>GSTIN:</b> {e(profile['gstin'])} &nbsp; <b>PAN:</b> {e(profile.get('pan'))}"),
-              P(f"{e(profile.get('email'))} &nbsp; {e(profile.get('phone'))}")]
-    flow = [Table([[seller, picture("logo_path", 38 * mm, 20 * mm)]], colWidths=[width - 40 * mm, 40 * mm],
-                  style=[("VALIGN", (0, 0), (-1, -1), "TOP"), ("ALIGN", (1, 0), (1, 0), "RIGHT"),
-                         ("LEFTPADDING", (0, 0), (-1, -1), 0)]),
-            Spacer(1, 3 * mm), P(TITLES[bill["kind"]], title), Spacer(1, 3 * mm)]
-
-    client, project = bill["client"], spec.get("project", {})
-    bill_to = [P("<b>Bill to</b>"), P(f"<b>{e(client['name'])}</b>"), P(e(client["address"]))]
+    bill_to = [f"**{client['name']}**", client["address"]]
     if client["gstin"]:
-        bill_to.append(P(f"<b>GSTIN:</b> {client['gstin']}"))
-    elif bill["kind"] != "quotation":
-        bill_to.append(P("GSTIN: Unregistered"))
-    details = [P(f"<b>No:</b> {e(bill['number'])}"), P(f"<b>Date:</b> {bill['date']:%d-%m-%Y}")]
-    if spec.get("valid_until"):
-        details.append(P(f"<b>Valid until:</b> {date.fromisoformat(spec['valid_until']):%d-%m-%Y}"))
-    if spec.get("due_date"):
-        details.append(P(f"<b>Payment due:</b> {date.fromisoformat(spec['due_date']):%d-%m-%Y}"))
-    if bill["kind"] == "credit_note":
-        original = spec["against"]
-        details.append(P(f"<b>Against invoice:</b> {e(original['number'])} dated "
-                         f"{date.fromisoformat(original['date']):%d-%m-%Y}"))
-    if project.get("name"):
-        details.append(P(f"<b>Project:</b> {e(project['name'])}"))
-    if project.get("address"):
-        details.append(P(f"<b>Site:</b> {e(project['address'])}"))
-    details.append(P(f"<b>Place of supply:</b> {STATES[bill['place']]} ({bill['place']})"))
-    if bill["kind"] != "quotation":
-        details.append(P("<b>Tax payable under reverse charge:</b> No"))
-    if spec.get("irn"):
-        details.append(P(f"<b>IRN:</b> {e(spec['irn'])}"))
-    flow += [Table([[bill_to, details]], colWidths=[width / 2] * 2,
-                   style=[("VALIGN", (0, 0), (-1, -1), "TOP"), ("BOX", (0, 0), (-1, -1), 0.5, RULE),
-                          ("LINEBEFORE", (1, 0), (1, 0), 0.5, RULE), ("TOPPADDING", (0, 0), (-1, -1), 5),
-                          ("BOTTOMPADDING", (0, 0), (-1, -1), 6)]), Spacer(1, 4 * mm)]
+        bill_to.append(f"GSTIN: {client['gstin']}")
+    elif kind != "quotation":
+        bill_to.append("GSTIN: Unregistered")
+    details = []
+    for label, value in (("Project", project.get("name")), ("Site", project.get("address")),
+                         ("Place of supply", f"{STATES[bill['place']]} ({bill['place']})"),
+                         ("Valid until", spec.get("valid_until") and day(spec["valid_until"])),
+                         ("Payment due", spec.get("due_date") and day(spec["due_date"])),
+                         ("Tax payable under reverse charge", "No" if kind != "quotation" else ""),
+                         ("IRN", spec.get("irn"))):
+        if value:
+            details.append(f"{label}: {value}")
+    if kind == "credit_note":
+        details.append(f"Against invoice: {spec['against']['number']} dated {day(spec['against']['date'])}")
+    page.columns("Bill to", bill_to, "Details", details)
 
-    rows = [[P("<b>#</b>"), P("<b>Description</b>"), P("<b>SAC/HSN</b>"), P("<b>Qty</b>", right),
-             P("<b>Rate (₹)</b>", right), P("<b>GST</b>", right), P("<b>Taxable (₹)</b>", right)]]
+    rows = []
     for n, i in enumerate(bill["items"], 1):
-        text = e(i["description"])
+        text = i["description"]
         if i.get("discount"):
-            text += f"<br/>Less discount ₹{indian(Decimal(str(i['discount'])))}"
-        rows.append([P(str(n)), P(text), P(i["sac"]), P(f"{num(i['qty'])} {e(i.get('unit'))}", right),
-                     P(indian(i["rate"]), right), P(f"{num(i['gst_rate'])}%", right), P(indian(i["taxable"]), right)])
-    fixed = [8 * mm, 18 * mm, 22 * mm, 26 * mm, 13 * mm, 28 * mm]
-    flow.append(Table(rows, colWidths=[fixed[0], width - sum(fixed), *fixed[1:]], repeatRows=1,
-                      style=[("BACKGROUND", (0, 0), (-1, 0), BAND), ("VALIGN", (0, 0), (-1, -1), "TOP"),
-                             ("LINEBELOW", (0, 0), (-1, -1), 0.4, RULE), ("LEFTPADDING", (0, 0), (-1, -1), 4),
-                             ("RIGHTPADDING", (0, 0), (-1, -1), 4)]))
+            text += f"\nLess discount ₹{indian(Decimal(str(i['discount'])))}"
+        rows.append([n, text, i["sac"], f"{num(i['qty'])} {i.get('unit', '')}", indian(i["rate"]),
+                     f"{num(i['gst_rate'])}%", indian(i["taxable"])])
+    page.table(["#", "Description", "SAC/HSN", "Qty", "Rate (₹)", "GST", "Taxable (₹)"], rows,
+               [4, 38, 11, 12, 15, 8, 17], right={3, 4, 5, 6})
 
-    totals = [("Taxable value", bill["taxable"])]
+    lines = [("Taxable value", bill["taxable"])]
     second = "UTGST" if bill["place"] in UTGST_CODES else "SGST"
     for rate in sorted({i["gst_rate"] for i in bill["items"]}):
         group = [i for i in bill["items"] if i["gst_rate"] == rate]
         if bill["intra"]:
-            totals += [(f"CGST @ {num(rate / 2)}%", sum(i["cgst"] for i in group)),
-                       (f"{second} @ {num(rate / 2)}%", sum(i["sgst"] for i in group))]
+            lines += [(f"CGST @ {num(rate / 2)}%", sum(i["cgst"] for i in group)),
+                      (f"{second} @ {num(rate / 2)}%", sum(i["sgst"] for i in group))]
         else:
-            totals.append((f"IGST @ {num(rate)}%", sum(i["igst"] for i in group)))
+            lines.append((f"IGST @ {num(rate)}%", sum(i["igst"] for i in group)))
     if bill["round_off"]:
-        totals.append(("Round off", bill["round_off"]))
-    cells = [["", P(k), P(indian(v), right)] for k, v in totals]
-    cells.append(["", P("<b>Total</b>"), P(f"<b>₹{indian(bill['total'])}</b>", right)])
-    flow += [Table(cells, colWidths=[width - 82 * mm, 46 * mm, 36 * mm],
-                   style=[("BACKGROUND", (1, -1), (-1, -1), BAND), ("LINEABOVE", (1, -1), (-1, -1), 0.8, INK),
-                          ("TOPPADDING", (0, 0), (-1, -1), 2), ("RIGHTPADDING", (0, 0), (-1, -1), 4)]),
-             Spacer(1, 2 * mm), P(f"<b>In words:</b> Rupees {words(int(bill['total']))} Only"), Spacer(1, 4 * mm)]
+        lines.append(("Round off", bill["round_off"]))
+    page.totals(lines, "Total", bill["total"])
+    page.paragraph(f"**In words:** {rupees_in_words(bill['total'])}")
 
     for heading, key in (("Scope", "scope"), ("Terms", "terms")):
         if spec.get(key):
-            flow += [P(f"<b>{heading}</b>")] + [P(f"{n}. {e(t)}") for n, t in enumerate(spec[key], 1)] + [Spacer(1, 3 * mm)]
-
+            page.heading(heading)
+            page.items(spec[key], numbered=True)
     bank = profile.get("bank", {})
-    bank_block = "" if bill["kind"] == "credit_note" else [
-        P("<b>Bank details</b>"), P(e(bank.get("account_name"))), P(e(bank.get("bank_name"))),
-        P(f"A/c: {e(bank.get('account_number'))}"), P(f"IFSC: {e(bank.get('ifsc'))}")]
-    signature = [P(f"For <b>{e(profile['legal_name'])}</b>", right),
-                 picture("stamp_path", 30 * mm, 18 * mm) or Spacer(1, 16 * mm), P("Authorised signatory", right)]
-    flow.append(KeepTogether(Table([[bank_block, signature]], colWidths=[width / 2] * 2,
-                                   style=[("VALIGN", (0, 0), (-1, -1), "TOP"), ("ALIGN", (1, 0), (1, 0), "RIGHT"),
-                                          ("LINEABOVE", (0, 0), (-1, 0), 0.5, RULE)])))
-
-    def page(canvas, doc):
-        canvas.saveState()
-        canvas.setFont("Body", 7)
-        canvas.setFillColor(colors.grey)
-        canvas.drawCentredString(A4[0] / 2, 8 * mm, f"{bill['number']}  |  Page {doc.page}")
-        if stamp_text:
-            canvas.setFont("Bold", 48)
-            canvas.setFillColor(colors.Color(0.8, 0.1, 0.1, alpha=0.16))
-            canvas.translate(A4[0] / 2, A4[1] / 2)
-            canvas.rotate(40)
-            canvas.drawCentredString(0, 0, stamp_text)
-        canvas.restoreState()
-
-    SimpleDocTemplate(str(out), pagesize=A4, leftMargin=15 * mm, rightMargin=15 * mm, topMargin=13 * mm,
-                      bottomMargin=15 * mm, title=f"{TITLES[bill['kind']]} {bill['number']}",
-                      author=profile["legal_name"]).build(flow, onFirstPage=page, onLaterPages=page)
+    if kind != "credit_note" and bank:
+        page.heading("Bank details")
+        page.paragraph(f"{bank.get('account_name', '')}, {bank.get('bank_name', '')}\n"
+                       f"Account {bank.get('account_number', '')} · IFSC {bank.get('ifsc', '')}")
+    page.signatures([profile["legal_name"]], stamp_first=True)
+    page.save(out, f"{TITLES[kind]} {bill['number']}", mark)
 
 
 def main(argv=None):
@@ -366,11 +267,10 @@ def main(argv=None):
         needs_irn = (profile.get("e_invoice_required") and bill["kind"] != "quotation"
                      and bill["client"]["gstin"] and not spec.get("irn"))
         stamp = "SAMPLE" if args.sample else "DRAFT - NO IRN" if needs_irn else ""
-        args.out.parent.mkdir(parents=True, exist_ok=True)
         render(bill, spec, profile, args.out, args.profile.resolve().parent, stamp)
         if rows is not None and not needs_irn:
             write_register(args.register, rows)
-    except SpecError as err:
+    except (SpecError, ValueError) as err:
         sys.exit(f"ERROR: {err}")
     except KeyError as err:
         sys.exit(f"ERROR: missing field {err}")
