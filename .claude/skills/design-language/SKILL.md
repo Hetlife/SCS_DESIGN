@@ -66,7 +66,7 @@ scope, decisions and next steps. Leave out what does not apply.
 - File name: `YYYY-MM-DD_PROJECT_TYPE_R0`, such as `2027-01-05_LAKE-HOUSE_CONCEPT_R1`.
 - A changed document gets a new revision (`R1`, `R2`) and says what changed. Old ones are kept.
 - Private figures such as our cost, margin or another client's details never go in a client document.
-- The owner approves before it is sent.
+- It passes the gate in `gate/README.md` before it is sent.
 
 ## Changing the standard
 

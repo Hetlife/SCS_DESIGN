@@ -25,7 +25,7 @@ own OTP or signature, and pays. Never ask for portal passwords or OTPs.
    For a quarter add `--to` with its last month. Run it once for each GSTIN, with that GSTIN's registers and state.
    Limits that the law may change are in `config.json`.
 6. Go through the "Check these" sheet with the person. Reply with tax on sales, credit used, cash to pay,
-   due dates and open items.
+   due dates and open items. The file passes `approval-gate` before it goes to the CA.
 
 ## Not covered: raise with the CA
 

@@ -1,0 +1,15 @@
+{
+  "opened": "Did you open the finished file and read every page, slide or sheet as the reader will see it?",
+  "names": "Do names, addresses, project, dates and document number match the source papers, with nothing left from another client's file?",
+  "amounts": "Does every amount and quantity match its source? Was any amount raised, lowered or added to reach a wanted total?",
+  "scope": "Is anything included that does not belong, such as new work in a repair claim, or counted twice?",
+  "photos": "Does each photo show what its caption and the text say? Look at the photo, not the caption.",
+  "claims": "Is there a paper behind every claim of approval, inspection, test, certificate, completion or guarantee?",
+  "wording": "Where a fact rests on an estimate or on someone's word, does the file say so?",
+  "gst": "Are the GST rate, type and basis right? If no GST is shown, is that right too?",
+  "left_out": "Is there a known doubt, limit or missing paper that the reader would be misled by not knowing?",
+  "agrees": "Does the file agree with itself, and with earlier files sent on the same matter?",
+  "private": "Is it free of our own cost and margin, other clients' details, passwords and personal ID numbers?",
+  "style": "Does it read as if someone at the firm wrote it for this reader, with no filler or sales talk?",
+  "look": "Does it follow the company standard in the design-language skill?"
+}

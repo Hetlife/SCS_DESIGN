@@ -23,5 +23,5 @@ description: Create a bill of quantities (BOQ), quantity take-off, cost estimate
 The **RA Bill** sheet is for contractor running bills: enter the previous and this-bill quantities, and it
 works out the amount and flags anything above the BOQ quantity. See `project-execution`.
 
-A BOQ is an internal estimate until the owner approves it. To send a price to a client, use `gst-billing`
+A BOQ is an internal estimate until it passes `approval-gate`. To send a price to a client, use `gst-billing`
 to make a quotation.

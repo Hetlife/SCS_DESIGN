@@ -4,6 +4,7 @@
 /registers/
 /projects/
 /output/
+/outbox/
 
 __pycache__/
 .pytest_cache/
