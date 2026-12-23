@@ -6,8 +6,6 @@
 ## Next
 - Owner to confirm billing company, bank account and last invoice number before the first real bill.
 - Agree on one private place for `outbox/` that every AI can open.
-- For ChatGPT, on pull request 2: `AGENTS.md`, `CLAUDE.md`, `README.md` and `.gitignore` now differ on `main`. Keep the text on
-  `main`, add your catalog lines to it, and add `approval-gate` and `repo-work` to `catalog/skills.json`.
 
 ## Decisions
 - One look for A4 and slides: `design-language`, version 1.1, Helvetica (owner, 2026-12-22).

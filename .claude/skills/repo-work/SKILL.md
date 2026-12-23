@@ -30,5 +30,5 @@ before it is committed.
 - Update your own file in `notes/`, then push. Work that is not pushed is lost.
 
 **New skill:** `.claude/skills/<name>/SKILL.md` with `name` and `description`, and `scripts/`, `references/`, `examples/` only
-if needed. Add it to the table in `README.md`. **New agent:** `.claude/agents/<name>.md`, listing its skills. Examples use
+if needed. Add it to the table in `README.md` and to `catalog/skills.json`. **New agent:** `.claude/agents/<name>.md`, listing its skills. Examples use
 made-up data only.

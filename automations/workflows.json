@@ -1,0 +1,200 @@
+{
+  "schema_version": 1,
+  "workflows": [
+    {
+      "id": "site.daily-report",
+      "name": "Daily site report and next-day priorities",
+      "scope": "project",
+      "trigger": "daily",
+      "timezone": "company-configured",
+      "enabled": false,
+      "steps": [
+        {
+          "skill": "scs-design.site-help",
+          "inputs": [
+            "site_notes",
+            "photos_if_available",
+            "report_date"
+          ],
+          "outputs": [
+            "site_report_draft",
+            "missing_evidence",
+            "safety_escalations"
+          ]
+        }
+      ],
+      "review": "Site engineer checks evidence; owner reviews any material order or variation.",
+      "requires_registration": false
+    },
+    {
+      "id": "project.weekly-review",
+      "name": "Weekly project progress and risks",
+      "scope": "project",
+      "trigger": "weekly",
+      "timezone": "company-configured",
+      "enabled": false,
+      "steps": [
+        {
+          "skill": "scs-design.project-execution",
+          "inputs": [
+            "approved_baseline",
+            "site_reports",
+            "cost_snapshot"
+          ],
+          "outputs": [
+            "review_draft",
+            "decision_list"
+          ]
+        },
+        {
+          "skill": "scs-design.project-planning",
+          "inputs": [
+            "approved_baseline",
+            "verified_progress"
+          ],
+          "outputs": [
+            "updated_schedule_draft"
+          ]
+        }
+      ],
+      "review": "Project manager checks changes; owner approves revised commitments.",
+      "requires_registration": false
+    },
+    {
+      "id": "finance.invoice-draft",
+      "name": "Stage completion to invoice draft",
+      "scope": "project",
+      "trigger": "on_stage_approval",
+      "timezone": "company-configured",
+      "enabled": false,
+      "steps": [
+        {
+          "skill": "scs-design.gst-billing",
+          "inputs": [
+            "stage_approval_evidence",
+            "fee_agreement",
+            "company_profile",
+            "register_snapshot",
+            "client_tax_details",
+            "tax_review"
+          ],
+          "outputs": [
+            "invoice_draft",
+            "tax_summary",
+            "proposed_serial"
+          ]
+        }
+      ],
+      "review": "Owner approves issue and serial reservation via LucyOS; CA checks tax exceptions. Never write a live register from the draft.",
+      "requires_registration": true
+    },
+    {
+      "id": "finance.gst-working-papers",
+      "name": "Monthly GST preparation",
+      "scope": "company",
+      "trigger": "monthly",
+      "timezone": "company-configured",
+      "enabled": false,
+      "steps": [
+        {
+          "skill": "scs-design.gst-filing",
+          "inputs": [
+            "gst_registration_scope",
+            "period",
+            "sales_snapshot",
+            "purchase_snapshot",
+            "gstr2b_snapshot",
+            "credit_balance",
+            "current_rules_review"
+          ],
+          "outputs": [
+            "gst_workpapers",
+            "exceptions",
+            "estimated_liability"
+          ]
+        }
+      ],
+      "review": "CA reviews and owner authorizes filing outside this package.",
+      "requires_registration": true
+    },
+    {
+      "id": "design.proposal-pack",
+      "name": "Concept, BOQ and fee proposal pack",
+      "scope": "project",
+      "trigger": "manual",
+      "timezone": "company-configured",
+      "enabled": false,
+      "steps": [
+        {
+          "skill": "scs-design.boq",
+          "inputs": [
+            "approved_measurements",
+            "specification",
+            "sourced_rates"
+          ],
+          "outputs": [
+            "boq_draft"
+          ]
+        },
+        {
+          "skill": "scs-design.presentations",
+          "inputs": [
+            "design_brief",
+            "approved_images"
+          ],
+          "outputs": [
+            "concept_deck_draft"
+          ]
+        },
+        {
+          "skill": "scs-design.company-documents",
+          "inputs": [
+            "scope",
+            "verified_fee_terms",
+            "company_profile"
+          ],
+          "outputs": [
+            "fee_proposal_draft"
+          ]
+        }
+      ],
+      "review": "Design lead, quantity surveyor and owner review; publication is separate.",
+      "requires_registration": false
+    },
+    {
+      "id": "project.change-review",
+      "name": "Change order review",
+      "scope": "project",
+      "trigger": "on_change_request",
+      "timezone": "company-configured",
+      "enabled": false,
+      "steps": [
+        {
+          "skill": "scs-design.project-execution",
+          "inputs": [
+            "change_request",
+            "approved_scope",
+            "site_evidence",
+            "cost_and_time_impact"
+          ],
+          "outputs": [
+            "change_review_draft"
+          ]
+        },
+        {
+          "skill": "scs-design.company-documents",
+          "inputs": [
+            "change_review_draft",
+            "verified_change_terms",
+            "company_profile"
+          ],
+          "outputs": [
+            "change_order_draft"
+          ]
+        }
+      ],
+      "review": "Owner and client approval required before work changes.",
+      "requires_registration": false
+    }
+  ]
+}

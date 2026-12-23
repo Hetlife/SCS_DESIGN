@@ -30,6 +30,14 @@ architecture, interior design and real estate firm. The people using them are no
 - Never push to another AI's branch, or edit its notes. To suggest a change, comment on its pull request.
 - The other AI reads each pull request where possible. Merge only after the owner says so.
 
+## Catalog and LucyOS
+
+- `catalog/skills.json` gives every skill a fixed ID, and `automations/workflows.json` holds workflow plans, all switched
+  off. A new or changed skill gets its catalog entry and tests in the same pull request. Check: `python -m scs_design validate`.
+- Nothing here sends, signs, files, pays, writes a live register or schedules work by itself. LucyOS will own scheduling,
+  credentials and approvals once the owner switches it on; `gate/` is the approval record until then, never a second one.
+  Read `docs/LUCYOS_INTEGRATION.md` only when working on that link.
+
 ## End of a session
 
 Update your own file, `notes/<your name>.md`: what is done, what is next, what to watch for. Replace old lines, do not

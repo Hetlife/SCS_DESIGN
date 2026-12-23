@@ -69,3 +69,18 @@ meant for them: `company/` (except the example), `registers/`, `projects/`, `out
 
 Claude prepares the work. You or your CA check it, then send bills, file returns on the GST portal and make
 payments. Structural decisions stay with the structural engineer.
+
+## Portable company operations package
+
+Claude Code still uses the original skills and agents under `.claude/`. Other assistants read `AGENTS.md` and resolve the same skills through a versioned catalog, rather than keeping copies.
+
+```text
+.claude/                 Original canonical skills, scripts, templates and agents
+catalog/skills.json      Stable capability IDs + adapter contracts
+automations/workflows.json  Disabled workflow recipes
+scs_design/              Stdlib-only catalog validation, export and dry-run planner
+docs/                    LucyOS integration and expansion roadmap
+tests/                   Existing builders plus portability regression tests
+```
+
+Run `python -m scs_design list` to discover capabilities and automation recipes and `python -m scs_design validate` to check the package. See [LucyOS integration](docs/LUCYOS_INTEGRATION.md) for the exact disabled-candidate import and safe pilot sequence, and [roadmap](docs/ROADMAP.md) for future modules. No workflow is scheduled, executed or activated automatically by these metadata commands.
