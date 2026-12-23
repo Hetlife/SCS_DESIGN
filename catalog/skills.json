@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "package_id": "scs-design",
-  "version": "0.3.0",
+  "version": "0.4.0",
   "skills": [
     {
       "id": "scs-design.design-language",
@@ -291,6 +291,28 @@
       ],
       "agent": "repo-maintainer",
       "review": "Independent peer review and owner decision before merging.",
+      "adapter_contract": {
+        "kind": "sop",
+        "status": "adapter-required"
+      }
+    },
+    {
+      "id": "scs-design.it-operations",
+      "source": "it-operations",
+      "domain": "it",
+      "name": "IT operations",
+      "description": "Prepare asset, incident, warranty, backup and maintenance reviews and private draft record updates.",
+      "mode": "local-ai",
+      "action": "prepare-it-support",
+      "risk": "R2",
+      "data": "CONFIDENTIAL",
+      "native_capabilities": [
+        "business.knowledge-sop",
+        "business.document-management",
+        "core.audit-evidence"
+      ],
+      "agent": "it-manager",
+      "review": "Owner reviews record changes and RMA requests; qualified technicians handle unsafe hardware or suspected storage failure.",
       "adapter_contract": {
         "kind": "sop",
         "status": "adapter-required"
