@@ -7,6 +7,7 @@ Only names already public in the repo are written: time, branch, commit titles a
 """
 import json
 import re
+import subprocess
 import sys
 from pathlib import Path
 
@@ -16,12 +17,18 @@ def plain(text, limit=100):
     return re.sub(r"[^\w .,:;()/#+-]", "", " ".join(str(text).split()))[:limit]
 
 
-def entry(event):
+def changed(commits):
+    """File names from git, because GitHub leaves them out of the event it gives to workflows."""
+    done = subprocess.run(["git", "show", "--name-only", "--format=", *(c["id"] for c in commits)],
+                          capture_output=True, text=True, check=True)
+    return sorted(set(done.stdout.split("\n")) - {""})
+
+
+def entry(event, files):
     commits = event.get("commits") or []
     if not commits:
         return ""
     branch = event["ref"].removeprefix("refs/heads/")
-    files = sorted({f for c in commits for k in ("added", "modified", "removed") for f in c.get(k) or []})
     when = commits[-1]["timestamp"][:16].replace("T", " ")
     lines = [f"## {when} {plain(branch)}"]
     lines += [f"- {c['id'][:7]} {plain(c['message'].splitlines()[0] if c['message'] else '')}" for c in commits[-10:]]
@@ -30,7 +37,9 @@ def entry(event):
 
 
 def main():
-    text = entry(json.loads(Path(sys.argv[1]).read_text(encoding="utf-8")))
+    event = json.loads(Path(sys.argv[1]).read_text(encoding="utf-8"))
+    commits = event.get("commits") or []
+    text = entry(event, changed(commits)) if commits else ""
     if text:
         month = text[3:10]
         path = Path(sys.argv[2]) / f"{month}.md"

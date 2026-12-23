@@ -12,6 +12,7 @@ jobs:
       - uses: actions/checkout@v4
         with:
           ref: main
+          fetch-depth: 0
       - name: Add this push to the log
         if: ${{ hashFiles('tools/push_log.sh') != '' }}
         run: sh tools/push_log.sh "$GITHUB_EVENT_PATH"
