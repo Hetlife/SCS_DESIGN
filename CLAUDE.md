@@ -23,3 +23,7 @@ design and real estate firm. The people using them are not programmers, so expla
   `examples/` only if needed. Add it to the table in `README.md`.
 - New agent: `.claude/agents/<name>.md`, listing the skills it uses.
 - Examples use made-up data only.
+
+## Portable catalog and LucyOS
+
+See `AGENTS.md` for shared project guidance, `catalog/skills.json` for stable capability IDs and `docs/LUCYOS_INTEGRATION.md` for the disabled-candidate import. Keep all skills in their original paths; update catalog metadata alongside new skills and run the package validation. LucyOS controls schedules, worker permissions, company scope, approvals, audit and state. Existing manual script instructions are not automatic execution authority.

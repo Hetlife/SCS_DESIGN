@@ -1,0 +1,255 @@
+{
+  "schema_version": 1,
+  "package_id": "scs-design",
+  "version": "0.1.0",
+  "skills": [
+    {
+      "id": "scs-design.design-language",
+      "source": "design-language",
+      "domain": "standards",
+      "name": "Company design standard",
+      "description": "Generate and apply the house design standard.",
+      "mode": "deterministic",
+      "action": "prepare-design-standard",
+      "risk": "R1",
+      "data": "INTERNAL",
+      "native_capabilities": [
+        "dev.design-tokens"
+      ],
+      "agent": "document-manager",
+      "review": "Owner confirms brand changes.",
+      "adapter_contract": {
+        "kind": "argv-template",
+        "script": ".claude/skills/design-language/scripts/build_standard.py",
+        "args": [
+          "{output}",
+          "--profile",
+          "{profile}"
+        ],
+        "status": "adapter-required"
+      }
+    },
+    {
+      "id": "scs-design.company-documents",
+      "source": "company-documents",
+      "domain": "documents",
+      "name": "Company documents",
+      "description": "Prepare template-based company document drafts.",
+      "mode": "deterministic",
+      "action": "prepare-document-draft",
+      "risk": "R2",
+      "data": "CONFIDENTIAL",
+      "native_capabilities": [
+        "business.document-management",
+        "business.legal-docs"
+      ],
+      "agent": "document-manager",
+      "review": "Owner and qualified reviewer for agreements or legal documents.",
+      "adapter_contract": {
+        "kind": "argv-template",
+        "script": ".claude/skills/company-documents/scripts/build_document.py",
+        "args": [
+          "{spec}",
+          "{output}",
+          "--profile",
+          "{profile}",
+          "--sample"
+        ],
+        "status": "adapter-required"
+      }
+    },
+    {
+      "id": "scs-design.gst-billing",
+      "source": "gst-billing",
+      "domain": "finance",
+      "name": "GST billing drafts",
+      "description": "Calculate and render quotations, invoices and credit notes from structured input; no live register writes in automated mode.",
+      "mode": "deterministic",
+      "action": "prepare-gst-bill-draft",
+      "risk": "R2",
+      "data": "CONFIDENTIAL",
+      "native_capabilities": [
+        "business.invoicing"
+      ],
+      "agent": "accounts-manager",
+      "review": "Owner verifies number, tax treatment and amount; CA confirms uncertain tax.",
+      "adapter_contract": {
+        "kind": "argv-template",
+        "script": ".claude/skills/gst-billing/scripts/build_bill.py",
+        "args": [
+          "{spec}",
+          "{output}",
+          "--profile",
+          "{profile}",
+          "--sample"
+        ],
+        "status": "adapter-required"
+      }
+    },
+    {
+      "id": "scs-design.gst-filing",
+      "source": "gst-filing",
+      "domain": "finance",
+      "name": "GST return preparation",
+      "description": "Prepare return working papers from read-only sales and purchase snapshots; no filing.",
+      "mode": "deterministic",
+      "action": "prepare-gst-return-workpapers",
+      "risk": "R2",
+      "data": "CONFIDENTIAL",
+      "native_capabilities": [
+        "business.compliance-monitor",
+        "business.finance-read"
+      ],
+      "agent": "accounts-manager",
+      "review": "CA and owner review current rules and return; no portal submission.",
+      "adapter_contract": {
+        "kind": "argv-template",
+        "script": ".claude/skills/gst-filing/scripts/prepare_return.py",
+        "args": [
+          "--sales",
+          "{sales_snapshot}",
+          "--purchases",
+          "{purchase_snapshot}",
+          "--from",
+          "{start_period}",
+          "--to",
+          "{end_period}",
+          "--home-state",
+          "{state_code}",
+          "--credit-igst",
+          "{credit_igst}",
+          "--credit-cgst",
+          "{credit_cgst}",
+          "--credit-sgst",
+          "{credit_sgst}",
+          "--out",
+          "{output}"
+        ],
+        "status": "adapter-required"
+      }
+    },
+    {
+      "id": "scs-design.boq",
+      "source": "boq",
+      "domain": "quantity-surveying",
+      "name": "BOQ and estimates",
+      "description": "Prepare measured quantity and cost workbooks from structured, sourced inputs.",
+      "mode": "deterministic",
+      "action": "prepare-boq-workbook",
+      "risk": "R1",
+      "data": "CONFIDENTIAL",
+      "native_capabilities": [
+        "business.procurement",
+        "docs.spreadsheet"
+      ],
+      "agent": "quantity-surveyor",
+      "review": "Quantity surveyor verifies dimensions, rates and exclusions.",
+      "adapter_contract": {
+        "kind": "argv-template",
+        "script": ".claude/skills/boq/scripts/build_boq.py",
+        "args": [
+          "{spec}",
+          "{output}"
+        ],
+        "status": "adapter-required"
+      }
+    },
+    {
+      "id": "scs-design.presentations",
+      "source": "presentations",
+      "domain": "design",
+      "name": "Client presentations",
+      "description": "Build editable presentation drafts from supplied project data and images.",
+      "mode": "deterministic",
+      "action": "prepare-presentation-draft",
+      "risk": "R1",
+      "data": "CONFIDENTIAL",
+      "native_capabilities": [
+        "business.proposal-builder"
+      ],
+      "agent": "document-manager",
+      "review": "Design lead checks every slide and image before sharing.",
+      "adapter_contract": {
+        "kind": "argv-template",
+        "script": ".claude/skills/presentations/scripts/build_deck.py",
+        "args": [
+          "{spec}",
+          "{output}",
+          "--profile",
+          "{profile}",
+          "--sample"
+        ],
+        "status": "adapter-required"
+      }
+    },
+    {
+      "id": "scs-design.project-planning",
+      "source": "project-planning",
+      "domain": "projects",
+      "name": "Project planning",
+      "description": "Build schedule and Gantt workbook from verified task and dependency data.",
+      "mode": "deterministic",
+      "action": "prepare-project-schedule",
+      "risk": "R1",
+      "data": "CONFIDENTIAL",
+      "native_capabilities": [
+        "business.project-management"
+      ],
+      "agent": "project-manager",
+      "review": "Project manager verifies durations, dependencies and dates.",
+      "adapter_contract": {
+        "kind": "argv-template",
+        "script": ".claude/skills/project-planning/scripts/build_schedule.py",
+        "args": [
+          "{spec}",
+          "{output}",
+          "--as-of",
+          "{as_of}"
+        ],
+        "status": "adapter-required"
+      }
+    },
+    {
+      "id": "scs-design.site-help",
+      "source": "site-help",
+      "domain": "site",
+      "name": "Site support",
+      "description": "Turn site evidence into reports, snags and material requests; no structural or safety certification.",
+      "mode": "local-ai",
+      "action": "prepare-site-report",
+      "risk": "R2",
+      "data": "CONFIDENTIAL",
+      "native_capabilities": [
+        "business.project-management",
+        "business.knowledge-sop"
+      ],
+      "agent": "site-engineer",
+      "review": "Site engineer verifies evidence; escalate hazards to qualified engineer.",
+      "adapter_contract": {
+        "kind": "sop",
+        "status": "adapter-required"
+      }
+    },
+    {
+      "id": "scs-design.project-execution",
+      "source": "project-execution",
+      "domain": "projects",
+      "name": "Project execution reviews",
+      "description": "Review progress, changes, contractor bills and handover; no payment or project state mutation.",
+      "mode": "local-ai",
+      "action": "prepare-project-review",
+      "risk": "R2",
+      "data": "CONFIDENTIAL",
+      "native_capabilities": [
+        "business.project-management",
+        "business.procurement"
+      ],
+      "agent": "project-manager",
+      "review": "Project manager and owner review variations, payments and handover.",
+      "adapter_contract": {
+        "kind": "sop",
+        "status": "adapter-required"
+      }
+    }
+  ]
+}
