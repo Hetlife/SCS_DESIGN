@@ -24,7 +24,8 @@ description: Make company documents as PDFs in the house design, such as letters
    python .claude/skills/company-documents/scripts/build_document.py spec.json out.pdf --profile company/profile.json
    ```
 4. Render the PDF to images and read every page. Follow the wording rules in `design-language`.
-5. Give the person the PDF and say what they still need to check. They approve before it is sent or signed.
+5. Give the person the PDF and say what they still need to check. Before it is sent or signed,
+   it passes `approval-gate`.
 
 `design-agreement`, `nda` and `offer-letter` are starting points, not legal advice. They carry a DRAFT mark until
 someone qualified has read them; then build with `--final`.

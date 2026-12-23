@@ -438,7 +438,8 @@ class Deck:
             except KeyError as err:
                 raise DeckError(f"slide {number} ({layout}): missing {err}") from None
         info = self.prs.core_properties
-        info.title, info.author = self.spec["project"], self.profile["legal_name"]
+        info.title, info.comments = self.spec["project"], ""
+        info.author = info.last_modified_by = self.profile["legal_name"]
         out.parent.mkdir(parents=True, exist_ok=True)
         self.prs.save(out)
 

@@ -33,7 +33,7 @@ export AION_HOME="$(mktemp -d)"
 ./aion skills list
 ```
 
-Check that all nine SCS IDs are present, disabled and DISCOVERED, then repeat sync: no duplicate SCS entries should appear. The core may also discover unrelated existing catalog entries. Do not use registry overwrite or force lifecycle flags. To exercise the actual native registry from SCS itself without changing the LucyOS checkout or its live DB, run `LUCYOS_COMPAT_ROOT=/path/to/reviewed/lucyos python -m unittest discover tests -p test_portability.py`; this test uses a temporary catalog and temporary AION_HOME. Existing rows are intentionally preserved by native sync; later version changes need a reviewed migration.
+Check that all SCS IDs in the catalog are present, disabled and DISCOVERED, then repeat sync: no duplicate SCS entries should appear. The core may also discover unrelated existing catalog entries. Do not use registry overwrite or force lifecycle flags. To exercise the actual native registry from SCS itself without changing the LucyOS checkout or its live DB, run `LUCYOS_COMPAT_ROOT=/path/to/reviewed/lucyos python -m unittest discover tests -p test_portability.py`; this test uses a temporary catalog and temporary AION_HOME. Existing rows are intentionally preserved by native sync; later version changes need a reviewed migration.
 
 ## 2. Register workflow proposals
 

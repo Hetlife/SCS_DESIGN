@@ -1,0 +1,17 @@
+name: Session log
+on:
+  push:
+    branches-ignore: [session-log]
+permissions:
+  contents: write
+jobs:
+  log:
+    if: ${{ !github.event.deleted }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Add this push to the log
+        if: ${{ hashFiles('tools/push_log.sh') != '' }}
+        run: sh tools/push_log.sh "$GITHUB_EVENT_PATH"

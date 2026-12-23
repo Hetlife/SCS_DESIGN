@@ -1,0 +1,3 @@
+#!/bin/sh
+# Stops private data and secrets before they are committed. Turned on by: git config core.hooksPath .githooks
+exec python3 tools/check.py --staged

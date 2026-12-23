@@ -23,6 +23,7 @@ def workbook():
     from openpyxl import Workbook
     from openpyxl.styles import Font
     book = Workbook()
+    book.properties.creator = ""
     book._named_styles["Normal"].font = Font(name=XLSX_FONT, size=11, family=2)
     book._fonts[0] = book._named_styles["Normal"].font
     return book
@@ -292,5 +293,6 @@ class Page:
             frame = Frame(self.margin - 6, bottom, self.width + 12, self.size[1] - top_margin - bottom)
             return PageTemplate(name, [frame], onPage=draw)
 
-        BaseDocTemplate(str(out), pagesize=self.size, title=name, author=self.profile["legal_name"], pageTemplates=[
+        BaseDocTemplate(str(out), pagesize=self.size, title=name, author=self.profile["legal_name"],
+                        creator=self.profile["legal_name"], subject=name, pageTemplates=[
             template("first", top, first), template("later", 14 * self.mm, page)]).build(self.flow)

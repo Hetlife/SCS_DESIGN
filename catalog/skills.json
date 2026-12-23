@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "package_id": "scs-design",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "skills": [
     {
       "id": "scs-design.design-language",
@@ -246,6 +246,46 @@
       ],
       "agent": "project-manager",
       "review": "Project manager and owner review variations, payments and handover.",
+      "adapter_contract": {
+        "kind": "sop",
+        "status": "adapter-required"
+      }
+    },
+    {
+      "id": "scs-design.approval-gate",
+      "source": "approval-gate",
+      "domain": "documents",
+      "name": "Approval gate",
+      "description": "Check a finished file for mistakes, unsupported claims and wording, and record the owner's approval.",
+      "mode": "local-ai",
+      "action": "check-file-before-approval",
+      "risk": "R2",
+      "data": "CONFIDENTIAL",
+      "native_capabilities": [
+        "business.document-management"
+      ],
+      "agent": "document-manager",
+      "review": "Owner approves each file; an AI never approves.",
+      "adapter_contract": {
+        "kind": "sop",
+        "status": "adapter-required"
+      }
+    },
+    {
+      "id": "scs-design.repo-work",
+      "source": "repo-work",
+      "domain": "standards",
+      "name": "Repository work",
+      "description": "Change this repo's skills and scripts in small, tested steps.",
+      "mode": "local-ai",
+      "action": "prepare-repo-change",
+      "risk": "R1",
+      "data": "INTERNAL",
+      "native_capabilities": [
+        "business.knowledge-sop"
+      ],
+      "agent": "document-manager",
+      "review": "The other AI reads the pull request; owner agrees to merge.",
       "adapter_contract": {
         "kind": "sop",
         "status": "adapter-required"

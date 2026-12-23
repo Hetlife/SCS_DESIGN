@@ -23,7 +23,7 @@ Safety:
 Tomorrow:
 ```
 
-Never fill a gap with a guess; write "not reported".
+Never fill a gap with a guess; write "not reported". A report that goes to a client passes `approval-gate`.
 
 ## Quality checks
 

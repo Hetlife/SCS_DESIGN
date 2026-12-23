@@ -20,7 +20,7 @@ Makes the PDF and records each invoice in the sales register, which `gst-filing`
    Without a company profile, use `--profile company/profile.example.json --sample` and leave out
    `--register`. The PDF is stamped SAMPLE and must not be sent to a client.
 5. Render the PDF to an image and look at it. Check the totals, amount in words and ₹ signs.
-6. Give the person the PDF with the taxable value, tax and total. They approve it before it is sent.
+6. Give the person the PDF with the taxable value, tax and total. Before it is sent, it passes `approval-gate`.
 
 Each GSTIN has its own profile and its own register. If the firm has more than one, ask which one is billing.
 Allowed GST rates are in `config.json`; when a rate changes, update it there with the `checked` date.

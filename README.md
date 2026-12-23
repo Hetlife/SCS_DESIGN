@@ -9,6 +9,8 @@ Open this repo in Claude Code and ask in normal words. Claude picks the right sk
 | Quotation, GST invoice, credit note | "Make a bill for stage 2 of the Ahmedabad house, ₹1,50,000" | `gst-billing` | PDF, and an entry in the sales register |
 | Any company document | "Make a work order for the tile contractor" | `company-documents` | PDF: letters, proposals, agreements, orders, minutes, receipts, handover, HR letters |
 | Slides | "Make a concept presentation for the lake house from these renders" | `presentations` | Editable PowerPoint that also opens in Google Slides |
+| Final check | "Check this report before I send it" | `approval-gate` | A list of mistakes and doubts, then your approval on record |
+| Changes to this repo | "Add a skill for tenders" | `repo-work` | A tested change that any AI can continue |
 | The company standard | "Print our standard for the team" | `design-language` | One set of rules for A4 documents and slides, also as a PDF |
 | GST return | "Prepare December GST" | `gst-filing` | Excel with GSTR-1 and GSTR-3B figures, credit and tax to pay |
 | BOQ or estimate | "Make a BOQ from this drawing" | `boq` | Excel with measurements, BOQ, summary and contractor bill sheet |
@@ -22,7 +24,24 @@ Five agents use these skills: `accounts-manager`, `document-manager`, `quantity-
 
 1. Copy `company/profile.example.json` to `company/profile.json` and fill in the company details.
    Add `header_image_path` (letterhead strip) or `logo_path`, and `stamp_path`. Paths start from the profile's folder.
-2. Run `pip install -r requirements.txt`.
+2. Run `pip install -r requirements.txt` and `git config core.hooksPath .githooks`.
+3. Put client and company names that must never reach GitHub in `company/private-words.txt`, one on each line.
+
+## One gate for every file
+
+Every bill, report, document and slide deck passes the same steps, whichever AI made it:
+
+1. **Draft:** the file is made, and each amount and claim gets a source.
+2. **Checked:** a script and a second AI look for mistakes, unsupported claims and machine-like wording.
+3. **Approved:** you say yes to that exact file. If it changes later, it needs a new check and a new yes.
+
+The steps are in [gate/README.md](gate/README.md). 
+
+## Several AIs, one repo
+
+[AGENTS.md](AGENTS.md) is the one file every AI reads first. Each AI keeps short working notes in [notes/](notes/README.md),
+so the next session can continue. GitHub writes the session log by itself after every push. A check for client data and
+passwords runs before each commit and on every pull request.
 
 ## As the business grows
 
@@ -35,6 +54,8 @@ Five agents use these skills: `accounts-manager`, `document-manager`, `quantity-
 | New logo colours, font size or margins | Edit `tokens.json` in `design-language` and raise its version. Every bill, document, slide deck and Excel file follows |
 | New type of slide | Add one layout in `presentations` |
 | New kind of work, such as tenders, leases or payroll | Add one skill folder. Existing skills do not change |
+| Another AI or system joins | It reads `AGENTS.md` and uses the same gate. Gate records are plain JSON files |
+| New wording to stop, or a new question to ask | Edit `style.json` or `checklist.json` in `gate/` |
 | New role in the team | Add one agent file that lists the skills it uses |
 
 Tests run on every pull request. They check the tax maths, every document template, and that each new skill and agent is set up correctly.
@@ -42,7 +63,7 @@ Tests run on every pull request. They check the tax maths, every document templa
 ## Keep private data out
 
 Client details, GSTINs, bank details, bills and rates do not belong in this repo. Git ignores the folders
-meant for them: `company/` (except the example), `registers/`, `projects/` and `output/`.
+meant for them: `company/` (except the example), `registers/`, `projects/`, `output/` and `outbox/`.
 
 ## What stays with you
 
