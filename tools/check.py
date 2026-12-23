@@ -28,6 +28,9 @@ PATTERNS = {
     "password": r"(?i)\b(?:password|passwd|secret|api_key|token)\b[\"']?\s*[:=]\s*[\"'][^\"'\s]{8,}[\"']",
 }
 
+# Git commits and file fingerprints. By chance, about 1 commit in 75 holds 12 digits that look like an Aadhaar number.
+FINGERPRINT = re.compile(r"\b(?=[0-9a-f]*[a-f])(?:[0-9a-f]{40}|[0-9a-f]{64})\b")
+
 
 def git(*args):
     return subprocess.run(["git", *args], cwd=ROOT, capture_output=True, check=True).stdout
@@ -44,7 +47,8 @@ def scan(name, text, words=()):
     found = []
     for number, line in enumerate(text.splitlines(), 1):
         for what, pattern in PATTERNS.items():
-            if any(m.group(0) not in EXAMPLES for m in re.finditer(pattern, line)):
+            part = FINGERPRINT.sub(" ", line) if what == "Aadhaar number" else line
+            if any(m.group(0) not in EXAMPLES for m in re.finditer(pattern, part)):
                 found.append(f"{name}:{number}: {what}")
         if any(w.lower() in line.lower() for w in words):
             found.append(f"{name}:{number}: a name from private-words.txt")

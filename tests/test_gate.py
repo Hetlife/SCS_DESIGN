@@ -158,6 +158,13 @@ class SharedSystem(unittest.TestCase):
             self.assertNotIn(secret, " ".join(found))
         self.assertTrue(check.scan("a.md", "Visit to Rose Villa", ["rose villa"]))
 
+    def test_a_commit_id_is_not_an_aadhaar_number(self):
+        digits = "4321" + "8765" + "2109"
+        commit = "ab" + digits + "c" * 26
+        self.assertEqual(check.scan("a.md", f"baseline {commit}"), [])
+        self.assertTrue(check.scan("a.md", f"baseline {commit} {digits}"))
+        self.assertTrue(check.scan("a.md", f"ab{digits}c"))
+
     def test_repo_is_clean(self):
         done = subprocess.run([sys.executable, str(ROOT / "tools/check.py")], capture_output=True, text=True)
         self.assertEqual(done.returncode, 0, done.stderr)
