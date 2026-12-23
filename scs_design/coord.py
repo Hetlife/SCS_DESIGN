@@ -106,7 +106,15 @@ def connection():
         conn = sqlite3.connect(db, timeout=8, isolation_level=None)
         conn.row_factory = sqlite3.Row
         conn.execute("PRAGMA foreign_keys=ON")
-        conn.execute("PRAGMA journal_mode=WAL")
+        # SQLite does not wait its turn here when two sessions create the mailbox at the same moment.
+        for attempt in range(40):
+            try:
+                conn.execute("PRAGMA journal_mode=WAL")
+                break
+            except sqlite3.OperationalError as exc:
+                if "locked" not in str(exc) or attempt == 39:
+                    raise
+                time.sleep(0.05)
         conn.executescript(SCHEMA)
     finally:
         os.umask(old)
