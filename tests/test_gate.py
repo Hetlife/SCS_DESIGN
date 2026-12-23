@@ -164,13 +164,13 @@ class SharedSystem(unittest.TestCase):
 
     def test_session_log_is_short_and_harmless(self):
         event = {"ref": "refs/heads/chatgpt/boq", "commits": [{
-            "id": "a" * 40, "timestamp": "2027-01-05T10:20:30+05:30", "message": "Add rates [x](http://a) @someone\n\nbody",
-            "added": ["a.py"], "modified": [], "removed": []}]}
-        text = session_log.entry(event)
+            "id": "a" * 40, "timestamp": "2027-01-05T10:20:30+05:30", "message": "Add rates [x](http://a) @someone\n\nbody"}]}
+        text = session_log.entry(event, ["a.py"])
         self.assertTrue(text.startswith("## 2027-01-05 10:20 chatgpt/boq\n- aaaaaaa Add rates"))
+        self.assertIn("Files (1): a.py", text)
         for unwanted in ("@", "[", "body"):
             self.assertNotIn(unwanted, text)
-        self.assertEqual(session_log.entry({"ref": "refs/heads/x", "commits": []}), "")
+        self.assertEqual(session_log.entry({"ref": "refs/heads/x", "commits": []}, []), "")
 
     def test_files_every_ai_loads_stay_small(self):
         for path in [ROOT / "AGENTS.md", *(ROOT / "notes").glob("*.md")]:
