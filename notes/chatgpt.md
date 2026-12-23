@@ -14,3 +14,7 @@
 
 ## Watch out
 - Hosted agents without shared local compute still use PR comments/notes.
+
+## IT operations candidate
+- Added the IT management role and scoped draft-only SOP; actual inventory is private and excluded from Git. Native adapter and owner review remain prerequisites.
+- The catalog includes an inactive LucyOS candidate; no live actions or monitoring enabled.

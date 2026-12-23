@@ -17,8 +17,9 @@ Open this repo in Claude Code or Codex/ChatGPT and ask in normal words. Assistan
 | Site help | "Turn these site notes into a daily report" | `site-help` | Reports, checklists, snag lists, material requests |
 | Project plan | "Plan this interior job from 4 January" | `project-planning` | Excel schedule with Gantt chart and order dates |
 | Running a project | "Check this contractor bill" | `project-execution` | Weekly review, bill check, change notes, handover list |
+| IT infrastructure | "What is the safest next step for this device incident?" | `it-operations` | Private asset, warranty, incident and backup review with safe next steps |
 
-Six agents use these skills: `accounts-manager`, `document-manager`, `quantity-surveyor`, `site-engineer`, `project-manager` and `repo-maintainer`.
+Seven agents use these skills: `accounts-manager`, `document-manager`, `quantity-surveyor`, `site-engineer`, `project-manager`, `repo-maintainer` and `it-manager`.
 
 ## First-time setup
 
