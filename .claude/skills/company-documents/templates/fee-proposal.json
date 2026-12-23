@@ -1,0 +1,117 @@
+{
+  "use": "Design or project proposal with scope, stages and fee",
+  "title": "Proposal",
+  "party": "Prepared for",
+  "money": [
+    "fee"
+  ],
+  "required": {
+    "summary": "what the client gets, in two or three sentences",
+    "scope": "list of what we will do",
+    "fee": "total fee in rupees, before GST",
+    "stages": "payment stages",
+    "valid_until": "last date to accept"
+  },
+  "optional": {
+    "approach": "list of steps in order",
+    "timeline": "list of dates or durations",
+    "exclusions": "list of what is not included",
+    "client_inputs": "list of what we need from the client"
+  },
+  "blocks": [
+    {
+      "text": "{summary}"
+    },
+    {
+      "section": "Scope",
+      "blocks": [
+        {
+          "bullets": "@scope"
+        }
+      ]
+    },
+    {
+      "section": "How we will work",
+      "blocks": [
+        {
+          "numbered": "@approach"
+        }
+      ]
+    },
+    {
+      "section": "Time",
+      "blocks": [
+        {
+          "bullets": "@timeline"
+        }
+      ]
+    },
+    {
+      "section": "Fee and payment",
+      "blocks": [
+        {
+          "text": "Total fee: **{fee}** ({fee_words}). GST is extra at the rate in force."
+        },
+        {
+          "table": "stages",
+          "columns": [
+            {
+              "key": "stage",
+              "label": "Stage",
+              "width": 30
+            },
+            {
+              "key": "due",
+              "label": "Payable when",
+              "width": 36
+            },
+            {
+              "key": "percent",
+              "label": "Share",
+              "width": 12,
+              "type": "percent"
+            },
+            {
+              "key": "amount",
+              "label": "Amount (₹)",
+              "width": 22,
+              "type": "money",
+              "percent_of": "fee"
+            }
+          ],
+          "percent_total": true
+        }
+      ]
+    },
+    {
+      "section": "Not included",
+      "blocks": [
+        {
+          "bullets": "@exclusions"
+        }
+      ]
+    },
+    {
+      "section": "What we need from you",
+      "blocks": [
+        {
+          "bullets": "@client_inputs"
+        }
+      ]
+    },
+    {
+      "section": "Acceptance",
+      "blocks": [
+        {
+          "text": "This proposal is open until {valid_until}. Work starts after it is signed and the first payment is received."
+        }
+      ]
+    },
+    {
+      "sign": [
+        "{company}",
+        "{party_name}"
+      ]
+    }
+  ]
+}

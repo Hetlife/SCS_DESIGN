@@ -1,0 +1,21 @@
+{
+  "template": "fee-proposal",
+  "number": "PR/26-27/001",
+  "date": "2026-12-22",
+  "subject": "Architecture and interior design",
+  "party": {"name": "Example Client (sample)", "address": "12 Sample Road, Ahmedabad, Gujarat"},
+  "project": {"name": "Sample residence", "address": "Plot 5, Sample Society, Ahmedabad"},
+  "summary": "We will design your four-bedroom home from first layout to working drawings, and visit the site during construction so that it is built as drawn.",
+  "scope": ["Floor plans, elevations and sections", "3D views of the outside and main rooms", "Working drawings for civil, electrical, plumbing and carpentry work", "12 site visits during construction"],
+  "approach": ["Site survey and brief", "Concept and 3D views", "Working drawings and BOQ", "Site visits until handover"],
+  "timeline": ["Concept: 3 weeks after the site survey", "Working drawings: 6 weeks after the concept is approved"],
+  "fee": 600000,
+  "stages": [
+    {"stage": "Start", "due": "On signing", "percent": 20},
+    {"stage": "Concept", "due": "Concept approved", "percent": 30},
+    {"stage": "Working drawings", "due": "Drawings issued", "percent": 35},
+    {"stage": "Construction", "due": "Handover", "percent": 15}
+  ],
+  "exclusions": ["Government fees and approvals", "Structural engineer's fee"],
+  "valid_until": "2027-01-21"
+}

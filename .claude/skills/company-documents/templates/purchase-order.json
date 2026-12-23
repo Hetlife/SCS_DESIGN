@@ -1,0 +1,103 @@
+{
+  "use": "Order to a supplier for material or furniture",
+  "title": "Purchase order",
+  "party": "Supplier",
+  "required": {
+    "items": "items to buy, with brand, size and shade",
+    "delivery_date": "delivery date",
+    "delivery_address": "delivery address",
+    "payment_terms": "list of payment terms"
+  },
+  "optional": {
+    "gst_rate": "GST percent; leave out if rates exclude GST",
+    "freight": "who pays transport and unloading",
+    "warranty": "warranty terms",
+    "site_contact": "name and phone for delivery"
+  },
+  "blocks": [
+    {
+      "section": "Items",
+      "blocks": [
+        {
+          "table": "items",
+          "columns": [
+            {
+              "key": "item",
+              "label": "Item",
+              "width": 40
+            },
+            {
+              "key": "unit",
+              "label": "Unit",
+              "width": 9
+            },
+            {
+              "key": "qty",
+              "label": "Qty",
+              "width": 10,
+              "type": "number"
+            },
+            {
+              "key": "rate",
+              "label": "Rate (₹)",
+              "width": 16,
+              "type": "money"
+            },
+            {
+              "key": "amount",
+              "label": "Amount (₹)",
+              "width": 19,
+              "type": "money",
+              "product": [
+                "qty",
+                "rate"
+              ]
+            }
+          ],
+          "total": "amount",
+          "words": true
+        }
+      ]
+    },
+    {
+      "section": "Delivery",
+      "blocks": [
+        {
+          "bullets": [
+            "Deliver by {delivery_date} to {delivery_address}.",
+            "Transport and unloading: {freight}",
+            "Site contact: {site_contact}"
+          ]
+        }
+      ]
+    },
+    {
+      "section": "Payment",
+      "blocks": [
+        {
+          "numbered": "@payment_terms"
+        }
+      ]
+    },
+    {
+      "section": "Conditions",
+      "blocks": [
+        {
+          "numbered": [
+            "Write this order number on the invoice and delivery challan.",
+            "Goods must match the approved sample, brand, size and batch.",
+            "We may return damaged, wrong or excess goods at the supplier's cost.",
+            "A change in rate, item or date needs our written approval.",
+            "Warranty: {warranty}"
+          ]
+        }
+      ]
+    },
+    {
+      "sign": [
+        "{company}",
+        "{party_name}"
+      ]
+    }
+  ]
+}

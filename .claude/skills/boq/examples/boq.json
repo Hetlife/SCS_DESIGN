@@ -1,0 +1,44 @@
+{
+  "project": "Sample room (illustration only)",
+  "client": "Example Client",
+  "location": "Ahmedabad",
+  "date": "2026-12-10",
+  "contingency_percent": 3,
+  "gst_percent": 18,
+  "retention_percent": 5,
+  "sections": [
+    {
+      "name": "Masonry",
+      "items": [
+        {
+          "code": "M1",
+          "description": "230 mm brickwork in cement mortar 1:6, including scaffolding and curing",
+          "unit": "cum",
+          "rate": 7000,
+          "rate_source": "Sample figure, not a real quote",
+          "measurements": [
+            {"where": "Long walls", "nos": 2, "l": 5, "b": 0.23, "h": 3},
+            {"where": "Short walls", "nos": 2, "l": 4, "b": 0.23, "h": 3},
+            {"where": "Door 1.0 x 2.1", "deduct": true, "nos": 1, "l": 1, "b": 0.23, "h": 2.1}
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Finishes",
+      "items": [
+        {
+          "code": "F1",
+          "description": "Vitrified tile flooring 600 x 600 mm on cement mortar bed, including grouting",
+          "unit": "sqm",
+          "rate": 1200,
+          "rate_source": "Sample figure, not a real quote",
+          "measurements": [{"where": "Room floor", "nos": 1, "l": 4.54, "b": 3.77}]
+        },
+        {"code": "F2", "description": "Flush door shutter with hardware, fixed in place", "unit": "nos", "qty": 1, "rate": 8500, "rate_source": "Sample figure, not a real quote"}
+      ]
+    }
+  ],
+  "assumptions": ["Floor height 3.0 m throughout."],
+  "exclusions": ["Electrical and plumbing work."]
+}

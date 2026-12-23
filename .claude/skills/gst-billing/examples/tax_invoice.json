@@ -1,0 +1,23 @@
+{
+  "doc_type": "tax_invoice",
+  "number": "SCS/26-27/001",
+  "date": "2026-12-10",
+  "due_date": "2026-12-25",
+  "client": {
+    "name": "Example Client (sample)",
+    "address": "12 Sample Road, Ahmedabad, Gujarat",
+    "gstin": "",
+    "state_code": "24"
+  },
+  "project": {
+    "name": "Sample residence",
+    "address": "Plot 5, Sample Society, Ahmedabad",
+    "state_code": "24"
+  },
+  "property_related": true,
+  "items": [
+    {"description": "Architectural design fee, stage 2: working drawings", "sac": "998322", "qty": 1, "unit": "stage", "rate": 150000, "gst_rate": 18},
+    {"description": "Site supervision visits", "sac": "998322", "qty": 4, "unit": "visits", "rate": 3500, "gst_rate": 18}
+  ],
+  "terms": ["Payment within 15 days of the invoice date."]
+}

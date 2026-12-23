@@ -1,0 +1,81 @@
+{
+  "use": "Record of a site visit with observations and instructions",
+  "title": "Site visit report",
+  "party": "Issued to",
+  "required": {
+    "visit_date": "date of visit",
+    "observations": "what was seen"
+  },
+  "optional": {
+    "present": "list of people present",
+    "progress": "list of work in progress",
+    "next_visit": "date of next visit"
+  },
+  "blocks": [
+    {
+      "text": "Visit date: {visit_date}"
+    },
+    {
+      "section": "Present",
+      "blocks": [
+        {
+          "bullets": "@present"
+        }
+      ]
+    },
+    {
+      "section": "Work in progress",
+      "blocks": [
+        {
+          "bullets": "@progress"
+        }
+      ]
+    },
+    {
+      "section": "Observations and instructions",
+      "blocks": [
+        {
+          "table": "observations",
+          "columns": [
+            {
+              "key": "place",
+              "label": "Place",
+              "width": 18
+            },
+            {
+              "key": "seen",
+              "label": "Seen",
+              "width": 34
+            },
+            {
+              "key": "instruction",
+              "label": "Instruction",
+              "width": 32
+            },
+            {
+              "key": "by",
+              "label": "By",
+              "width": 16
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "section": "Next visit",
+      "blocks": [
+        {
+          "text": "{next_visit}"
+        }
+      ]
+    },
+    {
+      "text": "This report covers only what could be seen during the visit. The contractor remains responsible for the work."
+    },
+    {
+      "sign": [
+        "{company}"
+      ]
+    }
+  ]
+}

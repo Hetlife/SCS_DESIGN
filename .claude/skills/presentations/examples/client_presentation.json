@@ -1,0 +1,29 @@
+{
+  "project": "Lake House",
+  "subtitle": "Interior concept",
+  "date": "2027-01-05",
+  "slides": [
+    {"layout": "cover"},
+    {"layout": "photo", "image": "", "label": "Site"},
+    {"layout": "drawing", "title": "Ground floor plan", "image": "", "points": ["Living room opens to the garden", "Kitchen moves next to the dining room", "All sizes in feet and inches"]},
+    {"layout": "section", "title": "Concept", "text": "Natural materials and soft light, with very little to maintain."},
+    {"layout": "gallery", "title": "Materials", "label": "Reference", "images": [
+      {"image": "", "caption": "Oak veneer, wardrobes and doors"},
+      {"image": "", "caption": "Kota stone, living room floor"},
+      {"image": "", "caption": "Linen fabric, curtains"}]},
+    {"layout": "view", "title": "Living room", "image": "", "key_plan": "", "points": ["Low seating keeps the garden view", "Storage hidden in the oak wall"], "label": "Option 1"},
+    {"layout": "table", "title": "Options compared", "headings": ["", "Option 1", "Option 2"], "rows": [
+      ["Floor", "Kota stone", "Vitrified tile"], ["Time on site", "14 weeks", "11 weeks"], ["Estimate without GST", "₹18,50,000", "₹14,25,000"]],
+      "right": [1, 2], "note": "Made-up amounts for this example."},
+    {"layout": "steps", "title": "How we work", "steps": [
+      {"heading": "Concept", "text": "Layout, mood and materials"},
+      {"heading": "Drawings", "text": "Working drawings and BOQ"},
+      {"heading": "Orders", "text": "Contractors and material orders"},
+      {"heading": "Site", "text": "Weekly checks and reports"},
+      {"heading": "Handover", "text": "Snag list closed, keys and papers given"}]},
+    {"layout": "columns", "title": "Decisions and next steps",
+      "left": {"heading": "Please decide today", "points": ["Option 1 or option 2", "Floor material", "Start date on site"]},
+      "right": {"heading": "What happens next", "points": ["We send working drawings by 19-01-2027", "You approve samples by 25-01-2027"]}},
+    {"layout": "statement", "text": "A calm house that opens to the lake.", "note": "Thank you"}
+  ]
+}

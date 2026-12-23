@@ -1,0 +1,154 @@
+{
+  "use": "Agreement with a client for architecture or interior design services",
+  "title": "Design services agreement",
+  "party": "Client",
+  "review": "Have a lawyer read it before it is signed, and check the stamp duty for the state.",
+  "money": [
+    "fee"
+  ],
+  "required": {
+    "scope": "list of services",
+    "fee": "total fee in rupees, before GST",
+    "stages": "payment stages",
+    "revisions": "number of revision rounds included in each stage",
+    "payment_days": "days to pay each bill",
+    "notice_days": "days of notice to end the agreement",
+    "court_city": "city whose courts have jurisdiction"
+  },
+  "optional": {
+    "deliverables": "list of drawings and documents",
+    "exclusions": "list of what is not included",
+    "site_visits": "number of site visits included",
+    "extra_visit_fee": "fee for each extra visit"
+  },
+  "blocks": [
+    {
+      "text": "This agreement is between {company} (the Designer) and {party_name} (the Client) for the project named above."
+    },
+    {
+      "section": "Services",
+      "blocks": [
+        {
+          "bullets": "@scope"
+        }
+      ]
+    },
+    {
+      "section": "Drawings and documents",
+      "blocks": [
+        {
+          "bullets": "@deliverables"
+        }
+      ]
+    },
+    {
+      "section": "Not included",
+      "blocks": [
+        {
+          "bullets": "@exclusions"
+        }
+      ]
+    },
+    {
+      "section": "Fee and payment",
+      "blocks": [
+        {
+          "text": "Total fee: **{fee}** ({fee_words}). GST is extra at the rate in force."
+        },
+        {
+          "table": "stages",
+          "columns": [
+            {
+              "key": "stage",
+              "label": "Stage",
+              "width": 30
+            },
+            {
+              "key": "due",
+              "label": "Payable when",
+              "width": 36
+            },
+            {
+              "key": "percent",
+              "label": "Share",
+              "width": 12,
+              "type": "percent"
+            },
+            {
+              "key": "amount",
+              "label": "Amount (₹)",
+              "width": 22,
+              "type": "money",
+              "percent_of": "fee"
+            }
+          ],
+          "percent_total": true
+        },
+        {
+          "text": "The Client pays each bill within {payment_days} days of its date."
+        }
+      ]
+    },
+    {
+      "section": "Changes",
+      "blocks": [
+        {
+          "numbered": [
+            "Each stage includes {revisions} rounds of revision. The Client approves a stage in writing before the next one starts.",
+            "Changes to an approved stage, or work outside the services listed, are charged extra after the Client agrees the cost in writing.",
+            "The fee includes {site_visits} site visits. Each extra visit costs {extra_visit_fee}."
+          ]
+        }
+      ]
+    },
+    {
+      "section": "Responsibilities",
+      "blocks": [
+        {
+          "numbered": [
+            "The Client gives correct site information, ownership papers and decisions on time.",
+            "The Designer carries out the services with reasonable skill and care.",
+            "Contractors are responsible for their own work, methods, safety and quality. The Designer's visits check general agreement with the drawings and do not replace full-time supervision.",
+            "Government approvals depend on the authority. The Designer does not promise their timing or result."
+          ]
+        }
+      ]
+    },
+    {
+      "section": "Use of the design",
+      "blocks": [
+        {
+          "numbered": [
+            "Copyright in the drawings stays with the Designer. Once all bills are paid, the Client may use them for this project at this site only.",
+            "The Designer may show photographs of the finished project unless the Client objects in writing."
+          ]
+        }
+      ]
+    },
+    {
+      "section": "Ending the agreement",
+      "blocks": [
+        {
+          "numbered": [
+            "Either side may end this agreement with {notice_days} days' written notice.",
+            "The Client then pays for completed stages and for the part of the current stage already done."
+          ]
+        }
+      ]
+    },
+    {
+      "section": "Disputes",
+      "blocks": [
+        {
+          "text": "The parties first try to settle a dispute by discussion. Indian law applies and the courts at {court_city} have jurisdiction."
+        }
+      ]
+    },
+    {
+      "sign": [
+        "{company}",
+        "{party_name}"
+      ]
+    }
+  ]
+}

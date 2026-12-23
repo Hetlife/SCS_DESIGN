@@ -1,0 +1,87 @@
+{
+  "use": "Written approval for extra or changed work",
+  "title": "Change order",
+  "party": "Issued to",
+  "required": {
+    "reason": "what changed and who asked for it",
+    "items": "items added or removed; use a minus quantity for removed work",
+    "original_order": "original order or agreement number",
+    "time_effect": "effect on the finish date"
+  },
+  "optional": {
+    "gst_rate": "GST percent; leave out if rates exclude GST"
+  },
+  "blocks": [
+    {
+      "text": "This changes {original_order}. Everything else in it stays the same."
+    },
+    {
+      "section": "Reason",
+      "blocks": [
+        {
+          "text": "{reason}"
+        }
+      ]
+    },
+    {
+      "section": "Change in cost",
+      "blocks": [
+        {
+          "table": "items",
+          "columns": [
+            {
+              "key": "item",
+              "label": "Item",
+              "width": 40
+            },
+            {
+              "key": "unit",
+              "label": "Unit",
+              "width": 9
+            },
+            {
+              "key": "qty",
+              "label": "Qty",
+              "width": 10,
+              "type": "number"
+            },
+            {
+              "key": "rate",
+              "label": "Rate (₹)",
+              "width": 16,
+              "type": "money"
+            },
+            {
+              "key": "amount",
+              "label": "Amount (₹)",
+              "width": 19,
+              "type": "money",
+              "product": [
+                "qty",
+                "rate"
+              ]
+            }
+          ],
+          "total": "amount"
+        }
+      ]
+    },
+    {
+      "section": "Change in time",
+      "blocks": [
+        {
+          "text": "{time_effect}"
+        }
+      ]
+    },
+    {
+      "text": "The work starts only after both sides sign."
+    },
+    {
+      "sign": [
+        "{company}",
+        "{party_name}"
+      ]
+    }
+  ]
+}

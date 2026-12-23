@@ -1,0 +1,13 @@
+{
+  "doc_type": "quotation",
+  "number": "Q/26-27/001",
+  "date": "2026-12-10",
+  "valid_until": "2027-01-09",
+  "client": {"name": "Example Client (sample)", "address": "12 Sample Road, Mumbai, Maharashtra", "gstin": ""},
+  "project": {"name": "Sample office interior", "address": "Sample Tower, Mumbai", "state_code": "27"},
+  "items": [
+    {"description": "Turnkey interior work: design, material and execution", "sac": "9954", "qty": 1200, "unit": "sqft", "rate": 1850, "gst_rate": 18}
+  ],
+  "scope": ["Space planning and 3D views", "False ceiling, partitions, electrical points and painting", "Fixed furniture as per approved drawings"],
+  "terms": ["40% advance, 50% against running bills, 10% on handover.", "Changes to scope are priced separately before work starts."]
+}

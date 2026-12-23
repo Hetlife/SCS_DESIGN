@@ -1,0 +1,59 @@
+{
+  "use": "Polite reminder for unpaid bills",
+  "title": "Payment reminder",
+  "party": "To",
+  "required": {
+    "bills": "unpaid bills",
+    "pay_by": "date by which to pay"
+  },
+  "optional": {
+    "contact": "person to call with questions"
+  },
+  "blocks": [
+    {
+      "text": "Our records show the bills below as unpaid. Please pay by **{pay_by}**."
+    },
+    {
+      "section": "Unpaid bills",
+      "blocks": [
+        {
+          "table": "bills",
+          "columns": [
+            {
+              "key": "number",
+              "label": "Invoice",
+              "width": 24
+            },
+            {
+              "key": "date",
+              "label": "Invoice date",
+              "width": 20
+            },
+            {
+              "key": "due",
+              "label": "Due date",
+              "width": 20
+            },
+            {
+              "key": "balance",
+              "label": "Balance (₹)",
+              "width": 22,
+              "type": "money"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "text": "If you have already paid, please send us the payment reference so we can update our records."
+    },
+    {
+      "text": "For any question, contact {contact}."
+    },
+    {
+      "sign": [
+        "{company}"
+      ]
+    }
+  ]
+}
