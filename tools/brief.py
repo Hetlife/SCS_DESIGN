@@ -1,6 +1,8 @@
 #!/usr/bin/env python3
 """Print a short summary for the start of a session: who works on what, the notes, and recent changes."""
+import argparse
 import subprocess
+import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -25,7 +27,19 @@ def section(text, name):
 
 
 def main():
-    git("fetch", "--quiet", "--prune", "origin")
+    ap = argparse.ArgumentParser(description=__doc__)
+    ap.add_argument("--agent", help="Show compact local coordinator status")
+    ap.add_argument("--local-only", action="store_true", help="Do not fetch remote refs")
+    args = ap.parse_args()
+    if not args.local_only:
+        git("fetch", "--quiet", "--prune", "origin")
+    if args.agent:
+        report = subprocess.run([sys.executable,"-m","scs_design.coord","--actor",args.agent,"status"],
+                                cwd=ROOT, capture_output=True, text=True, timeout=12)
+        if report.returncode == 0:
+            print("LOCAL COORDINATION", report.stdout.strip())
+        else:
+            print("LOCAL COORDINATION unavailable; use PRs/notes")
     print(f"You are on: {git('branch', '--show-current') or 'no branch'}")
     print("\nOTHER WORK (these files are taken)")
     names = git("for-each-ref", "--format=%(refname:short)", "--no-merged=origin/main", "--sort=-committerdate",

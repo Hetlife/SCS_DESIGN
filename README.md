@@ -2,7 +2,7 @@
 
 Skills and agents that help run our architecture, interior design and real estate work.
 
-Open this repo in Claude Code and ask in normal words. Claude picks the right skill.
+Open this repo in Claude Code or Codex/ChatGPT and ask in normal words. Assistants use the same skill source.
 
 | Ask for | Example | Skill | You get |
 |---|---|---|---|
@@ -18,7 +18,7 @@ Open this repo in Claude Code and ask in normal words. Claude picks the right sk
 | Project plan | "Plan this interior job from 4 January" | `project-planning` | Excel schedule with Gantt chart and order dates |
 | Running a project | "Check this contractor bill" | `project-execution` | Weekly review, bill check, change notes, handover list |
 
-Five agents use these skills: `accounts-manager`, `document-manager`, `quantity-surveyor`, `site-engineer` and `project-manager`.
+Six agents use these skills: `accounts-manager`, `document-manager`, `quantity-surveyor`, `site-engineer`, `project-manager` and `repo-maintainer`.
 
 ## First-time setup
 
@@ -35,7 +35,7 @@ Every bill, report, document and slide deck passes the same steps, whichever AI 
 2. **Checked:** a script and a second AI look for mistakes, unsupported claims and machine-like wording.
 3. **Approved:** you say yes to that exact file. If it changes later, it needs a new check and a new yes.
 
-The steps are in [gate/README.md](gate/README.md). 
+The steps are in [gate/README.md](gate/README.md). When LucyOS manages work, its native approvals replace standalone authorization; the gate supplies review evidence.
 
 ## Several AIs, one repo
 
@@ -67,7 +67,7 @@ meant for them: `company/` (except the example), `registers/`, `projects/`, `out
 
 ## What stays with you
 
-Claude prepares the work. You or your CA check it, then send bills, file returns on the GST portal and make
+Your AI assistants prepare the work. You or your CA check it, then send bills, file returns on the GST portal and make
 payments. Structural decisions stay with the structural engineer.
 
 ## Portable company operations package
@@ -78,9 +78,13 @@ Claude Code still uses the original skills and agents under `.claude/`. Other as
 .claude/                 Original canonical skills, scripts, templates and agents
 catalog/skills.json      Stable capability IDs + adapter contracts
 automations/workflows.json  Disabled workflow recipes
-scs_design/              Stdlib-only catalog validation, export and dry-run planner
+scs_design/              Catalog, export, dry-run planner and local coordination CLI
 docs/                    LucyOS integration and expansion roadmap
 tests/                   Existing builders plus portability regression tests
 ```
 
 Run `python -m scs_design list` to discover capabilities and automation recipes and `python -m scs_design validate` to check the package. See [LucyOS integration](docs/LUCYOS_INTEGRATION.md) for the exact disabled-candidate import and safe pilot sequence, and [roadmap](docs/ROADMAP.md) for future modules. No workflow is scheduled, executed or activated automatically by these metadata commands.
+
+## Local AI coordination
+
+Use the same compute and separate worktrees of one Git clone. Run `python -m scs_design.coord --help` and see [AI coordination](docs/AI_COORDINATION.md). The mailbox delivers compact task messages and advisory leases locally; it makes no model/API calls and never executes messages. Remote ChatGPT/Claude sessions without that shared compute still use PRs and notes. Once LucyOS orchestrates work, use its canonical task/lease/review and approval services rather than this standalone mailbox.
