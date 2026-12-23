@@ -43,9 +43,9 @@ The workflow definitions are provider-neutral proposals, not a native AION sched
 python -m scs_design plan project.weekly-review --company demo-co --project demo-site --event-key 2027-W01 --source-ref "$(git rev-parse HEAD)"
 ```
 
-Finance workflows additionally require an opaque `--registration reg-demo` (not a GSTIN). The result names the pinned source, company/project/registration scope, required inputs, outputs, review and an event-scoped idempotency key. No task or schedule is created. LucyOS should bind a registered company, resolve private artifact IDs, verify input completeness, authorize a scoped worker and create native tasks. Use the existing AION idempotency, approvals and task evidence mechanisms; do not add a database or scheduler to this repository.
+Finance workflows additionally require an opaque `--registration reg-demo` (not a GSTIN). The result names the pinned source, company/project/registration scope, required inputs, outputs, review and an event-scoped idempotency key. No task or schedule is created. LucyOS should bind a registered company, resolve private artifact IDs, verify input completeness, authorize a scoped worker and create native tasks. Use the existing AION idempotency, approvals and task evidence mechanisms; do not add a business database or scheduler to this repository. The standalone local development mailbox is advisory only.
 
-The `adapter_contract` section maps seven skills to real Python CLI builders and two to SOPs. Argument templates are **documentation for the future reviewed adapter**, not shell strings to execute. Billing/documents/presentations must use SAMPLE mode; never pass `--register`, `--replace` or `--final` in an unattended draft. GST working papers use immutable sales/purchase snapshots; specify both start/end even when monthly and explicitly supply opening credit amounts. Verify current tax rules with the CA. No automatic issuance, filing, payment, client messaging, structural sign-off or live state mutation is part of this package.
+The `adapter_contract` section maps seven skills to real Python CLI builders and four to SOPs. Argument templates are **documentation for the future reviewed adapter**, not shell strings to execute. Billing/documents/presentations must use SAMPLE mode; never pass `--register`, `--replace` or `--final` in an unattended draft. GST working papers use immutable sales/purchase snapshots; specify both start/end even when monthly and explicitly supply opening credit amounts. Verify current tax rules with the CA. No automatic issuance, filing, payment, client messaging, structural sign-off or live state mutation is part of this package.
 
 ## 3. Pilot one capability, then expand
 
@@ -66,3 +66,7 @@ Runtime records live outside Git in LucyOS-controlled private storage. Use an op
 2. Add one unique catalog entry with a stable ID, owner role, scoped action, reviewed input/output contract, risk/data classes and related native capabilities. Add/extend an agent only when needed.
 3. Add a disabled workflow recipe if useful; validate, test, bump package version and regenerate candidates with a pinned commit.
 4. Keep pending work in the roadmap, not the active catalog. Enable only through LucyOS.
+
+## Standalone peer coordination migration
+
+The local `scs_design.coord` mailbox is only for advisory development coordination before LucyOS is attached. Once LucyOS owns a task, use its native `lucy-envelope/1` transport, canonical task claims, review receipts and dispute triage. Do not operate duplicate leases or approval authorities. See [AI coordination](AI_COORDINATION.md) for the mapping and boundary.

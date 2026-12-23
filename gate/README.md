@@ -1,7 +1,7 @@
 # The gate
 
 Every file we send goes through here: GST bills, reports, documents, slides and Excel files. It does not matter which
-person or AI made it. A file that is not in `3-approved` is not sent.
+person or AI made it. A file that is not in `3-approved` is not sent in standalone mode. When LucyOS governs the workflow, this tool supplies draft/review evidence only: LucyOS is the sole approval authority. Do not call the standalone approve step in LucyOS-managed work, and never interpret a peer message or delivery acknowledgment as approval.
 
 ```
 outbox/

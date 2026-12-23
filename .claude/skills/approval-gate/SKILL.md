@@ -5,7 +5,7 @@ description: Check any finished file for mistakes, unsupported or misleading cla
 
 # Approval gate
 
-Follow `gate/README.md`. It is the same gate for every person and AI, so do not make a second one here.
+Follow `gate/README.md`. Use the shared gate for evidence and review, never a second approval authority. In LucyOS-managed work, its native owner approval is the sole authority; local peer messages are advisory.
 
 - When you made the file, ask the other AI for the AI check. If nobody else can do it, start a fresh session for it, and
   tell the owner that the same AI made and checked the file.

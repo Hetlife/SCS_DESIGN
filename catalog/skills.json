@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "package_id": "scs-design",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "skills": [
     {
       "id": "scs-design.design-language",
@@ -256,16 +256,18 @@
       "source": "approval-gate",
       "domain": "documents",
       "name": "Approval gate",
-      "description": "Check a finished file for mistakes, unsupported claims and wording, and record the owner's approval.",
+      "description": "Check draft provenance, claims and independent review evidence. Local records are advisory in LucyOS-managed work.",
       "mode": "local-ai",
       "action": "check-file-before-approval",
       "risk": "R2",
       "data": "CONFIDENTIAL",
       "native_capabilities": [
-        "business.document-management"
+        "business.document-management",
+        "core.authority-engine",
+        "core.audit-evidence"
       ],
       "agent": "document-manager",
-      "review": "Owner approves each file; an AI never approves.",
+      "review": "Owner verifies exact artifact through the selected sole authority; no AI approval.",
       "adapter_contract": {
         "kind": "sop",
         "status": "adapter-required"
@@ -282,10 +284,13 @@
       "risk": "R1",
       "data": "INTERNAL",
       "native_capabilities": [
-        "business.knowledge-sop"
+        "business.knowledge-sop",
+        "business.collaboration",
+        "core.agent-distribution",
+        "dev.git-github"
       ],
-      "agent": "document-manager",
-      "review": "The other AI reads the pull request; owner agrees to merge.",
+      "agent": "repo-maintainer",
+      "review": "Independent peer review and owner decision before merging.",
       "adapter_contract": {
         "kind": "sop",
         "status": "adapter-required"
