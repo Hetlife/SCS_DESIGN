@@ -2,6 +2,8 @@
 
 SCS Design is a business-domain package, not a new OS. Claude and Codex can read its existing SOPs directly. LucyOS/AION should govern its future execution through the existing registry, worker, tasks, approvals, LearnRepo and canonical SQLite state.
 
+The first two jobs, schedules and BOQs, now run through native LucyOS tasks and approvals: see [Running company work through LucyOS](LUCYOS_AUTOMATION.md). The rest of this page covers the disabled catalog and what a wider rollout needs.
+
 ## Compatibility
 
 Read against LucyOS commit `bc5d923075ab8e43138d2da06112eadd5b1fc8fe` (Hetlife/lucyos-). Its native implementation is `aion_core/skills.py`, its manifest schema is `skills/manifest.schema.json`, and the CLI is `aion skills sync`. The registry discovers `*.manifest.json` under `skills/catalog/` and only inserts missing candidate rows; it does not interpret executable hooks. The SCS export is deliberately a direct match for the native v1 catalog format. No core changes or new scheduler are necessary for discovery.

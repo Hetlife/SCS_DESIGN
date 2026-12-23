@@ -2,8 +2,10 @@
 
 ## Now
 - Shared rules, gate, notes and session log set up on 2026-12-23.
+- `scs_design/lucy.py` runs schedules and BOQs as LucyOS tasks with its approvals. Tested on a throwaway copy.
 
 ## Next
+- First real run on the LucyOS computer, then a weekly project review, then bills.
 - Owner to confirm billing company, bank account and last invoice number before the first real bill.
 - Agree on one private place for `outbox/` that every AI can open.
 

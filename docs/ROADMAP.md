@@ -10,7 +10,7 @@
 | Priority | Feature | Reuse in LucyOS | First deliverable / proof |
 |---|---|---|---|
 | P0 | Company onboarding and scoped runtime artifact resolver | canonical state, approvals, privacy/DLP | Two mock companies; prove zero cross-company reads |
-| P0 | Safe worker adapter for existing deterministic builders | task queue, sandbox, approvals, evidence | Schedule draft, then BOQ; no network, no mutable source inputs |
+| P0 | Safe worker adapter for existing deterministic builders | task queue, sandbox, approvals, evidence | Started: schedule and BOQ run through LucyOS ([how](LUCYOS_AUTOMATION.md)). Left: sandbox and blocked network |
 | P1 | Project and site dashboards | project management, workflow compiler, TaskCheck | Weekly schedule/delay/procurement report from evidence |
 | P1 | Finance control and payment tracking | finance-read, collections, invoicing | Budget vs actual, receivable age, scoped GST snapshots |
 | P1 | Client pipeline and proposals | CRM, client onboarding, proposal builder | Inquiry to approved scope and proposal draft |

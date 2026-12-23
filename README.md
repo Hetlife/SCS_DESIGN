@@ -37,6 +37,11 @@ Every bill, report, document and slide deck passes the same steps, whichever AI 
 
 The steps are in [gate/README.md](gate/README.md). When LucyOS manages work, its native approvals replace standalone authorization; the gate supplies review evidence.
 
+## Running through LucyOS
+
+Project schedules and BOQs can run as LucyOS jobs: LucyOS makes the file, holds it for an AI check, asks for your yes and
+marks it ready to send. See [docs/LUCYOS_AUTOMATION.md](docs/LUCYOS_AUTOMATION.md).
+
 ## Several AIs, one repo
 
 [AGENTS.md](AGENTS.md) is the one file every AI reads first. Each AI keeps short working notes in [notes/](notes/README.md),
