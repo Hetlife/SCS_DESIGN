@@ -8,3 +8,11 @@
 __pycache__/
 .pytest_cache/
 .venv/
+
+# Local automation metadata/artifacts; never commit real runtime records
+/runtime/
+/private/
+/exports/
+.env
+.env.*
+!.env.example
