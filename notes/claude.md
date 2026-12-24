@@ -3,11 +3,13 @@
 ## Now
 - Shared rules, gate, notes and session log set up on 2026-12-23.
 - `scs_design/lucy.py` runs schedules and BOQs as LucyOS tasks with its approvals. Tested on a throwaway copy.
+- `social-media` skill and `social-media-manager` agent added on 2026-12-24. The media team posts; the agent only prepares.
 
 ## Next
 - First real run on the LucyOS computer, then a weekly project review, then bills.
 - Owner to confirm billing company, bank account and last invoice number before the first real bill.
 - Agree on one private place for `outbox/` that every AI can open.
+- A registered architect or lawyer to say how the Council's advertising rule applies before any paid promotion.
 
 ## Decisions
 - One look for A4 and slides: `design-language`, version 1.1, Helvetica (owner, 2026-12-22).

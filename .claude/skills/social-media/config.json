@@ -1,0 +1,11 @@
+{
+  "checked": "2026-12-24",
+  "max_hashtags": 5,
+  "max_caption": 2200,
+  "platforms": ["Instagram", "Facebook", "LinkedIn", "YouTube"],
+  "formats": ["reel", "carousel", "photo", "story", "video"],
+  "kinds": ["work", "process", "advice", "people"],
+  "statuses": ["idea", "script", "shoot", "edit", "check", "approved", "posted"],
+  "disclosure_labels": ["#Advertisement", "#Ad", "#Sponsored", "#Collaboration", "#Partnership", "#Employee", "#FreeGift", "#Free gift"],
+  "days_before": {"script_before_shoot": 3, "script_no_shoot": 8, "edit": 5, "owner_yes": 2}
+}

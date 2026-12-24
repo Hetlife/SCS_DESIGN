@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "package_id": "scs-design",
-  "version": "0.4.0",
+  "version": "0.5.0",
   "skills": [
     {
       "id": "scs-design.design-language",
@@ -315,6 +315,34 @@
       "review": "Owner reviews record changes and RMA requests; qualified technicians handle unsafe hardware or suspected storage failure.",
       "adapter_contract": {
         "kind": "sop",
+        "status": "adapter-required"
+      }
+    },
+    {
+      "id": "scs-design.social-media",
+      "source": "social-media",
+      "domain": "marketing",
+      "name": "Social media calendar",
+      "description": "Build the media team's calendar, scripts, shoot list and results sheet from a content plan, and list what blocks each post; no posting, replying or paid promotion.",
+      "mode": "deterministic",
+      "action": "prepare-social-calendar",
+      "risk": "R2",
+      "data": "CONFIDENTIAL",
+      "native_capabilities": [
+        "business.project-management",
+        "business.knowledge-sop"
+      ],
+      "agent": "social-media-manager",
+      "review": "Owner approves each finished post; client permission and professional advertising rules are cleared by people, never by AI.",
+      "adapter_contract": {
+        "kind": "argv-template",
+        "script": ".claude/skills/social-media/scripts/build_calendar.py",
+        "args": [
+          "{spec}",
+          "{output}",
+          "--as-of",
+          "{as_of}"
+        ],
         "status": "adapter-required"
       }
     }

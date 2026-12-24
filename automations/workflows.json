@@ -195,6 +195,32 @@
       ],
       "review": "Owner and client approval required before work changes.",
       "requires_registration": false
+    },
+    {
+      "id": "marketing.monthly-content",
+      "name": "Monthly social media calendar",
+      "scope": "company",
+      "trigger": "monthly",
+      "timezone": "company-configured",
+      "enabled": false,
+      "steps": [
+        {
+          "skill": "scs-design.social-media",
+          "inputs": [
+            "content_plan",
+            "site_updates",
+            "client_permissions",
+            "last_month_numbers"
+          ],
+          "outputs": [
+            "calendar_draft",
+            "shoot_list",
+            "blocked_posts"
+          ]
+        }
+      ],
+      "review": "Owner approves the calendar and then each finished post. The media team posts; nothing is published automatically.",
+      "requires_registration": false
     }
   ]
 }
