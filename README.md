@@ -18,8 +18,9 @@ Open this repo in Claude Code or Codex/ChatGPT and ask in normal words. Assistan
 | Project plan | "Plan this interior job from 4 January" | `project-planning` | Excel schedule with Gantt chart and order dates |
 | Running a project | "Check this contractor bill" | `project-execution` | Weekly review, bill check, change notes, handover list |
 | IT infrastructure | "What is the safest next step for this device incident?" | `it-operations` | Private asset, warranty, incident and backup review with safe next steps |
+| Social media | "Plan next month's posts and the shoot list" | `social-media` | Excel for the media team: calendar, scripts, captions, shoots, results, and what blocks each post |
 
-Seven agents use these skills: `accounts-manager`, `document-manager`, `quantity-surveyor`, `site-engineer`, `project-manager`, `repo-maintainer` and `it-manager`.
+Eight agents use these skills: `accounts-manager`, `document-manager`, `quantity-surveyor`, `site-engineer`, `project-manager`, `repo-maintainer`, `it-manager` and `social-media-manager`.
 
 ## First-time setup
 
@@ -62,6 +63,7 @@ passwords runs before each commit and on every pull request.
 | New kind of work, such as tenders, leases or payroll | Add one skill folder. Existing skills do not change |
 | Another AI or system joins | It reads `AGENTS.md` and uses the same gate. Gate records are plain JSON files |
 | New wording to stop, or a new question to ask | Edit `style.json` or `checklist.json` in `gate/` |
+| Posting limits or advertising rules change | Edit `config.json` or `references/posting-rules.md` in `social-media`, and update the `checked` date |
 | New role in the team | Add one agent file that lists the skills it uses |
 
 Tests run on every pull request. They check the tax maths, every document template, and that each new skill and agent is set up correctly.

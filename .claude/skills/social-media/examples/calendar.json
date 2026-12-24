@@ -1,0 +1,29 @@
+{
+  "title": "SAMPLE LAUNCH PLAN",
+  "launch": "2027-03-01",
+  "team": {"script": "Writer", "shoot": "Camera", "edit": "Editor", "post": "Page manager", "owner_yes": "Owner"},
+  "notes": [{"what": "Goal", "detail": "People planning a home in our city learn how we work and write to us."}],
+  "setup": [{"what": "Company accounts", "detail": "Company email, two-step login, roles for the team", "who": "Owner", "day": -14}],
+  "shoots": [{"id": "S1", "day": -10, "place": "Studio", "bring": ["Phone gimbal and clip microphone", "Material samples"]}],
+  "posts": [
+    {
+      "id": "P1", "day": 0, "time": "19:00", "platforms": ["Instagram", "Facebook"], "format": "reel", "kind": "advice",
+      "subject": "Three things to bring to a first meeting", "shoot": "S1", "image": "photo", "people": true,
+      "people_consent": "Consent form 1", "status": "script",
+      "hook": "Meeting a designer? Bring these three things.",
+      "shots": ["Upright, 2 seconds: hand puts a plot drawing on the table", "Upright, 12 seconds: designer talks to camera"],
+      "words": ["Bring your plot drawing.", "Bring a list of who will live there.", "Bring the amount you want to spend."],
+      "caption": "Three things make a first meeting useful: the plot drawing, who will live there, and your budget. Which one do you not have yet?",
+      "hashtags": ["#HomePlanning", "#InteriorDesign"],
+      "alt": "A designer at a table with a plot drawing and material samples."
+    },
+    {
+      "id": "P2", "day": 3, "time": "19:00", "platforms": ["Instagram"], "format": "carousel", "kind": "work",
+      "subject": "Two fronts for one house", "image": "render", "project": "Lake House", "status": "idea",
+      "hook": "Same plan, two fronts. Which would you live in?",
+      "shots": ["option 1, front view", "option 2, same view", "the plan both share"],
+      "caption": "Same plan, two fronts. These are renders, not photos. Which one would you choose?",
+      "hashtags": ["#HouseDesign"], "alt": "Two rendered fronts of the same two-storey house."
+    }
+  ]
+}
